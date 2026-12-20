@@ -37,7 +37,7 @@ Wenn du schon eine andere `luma/plugins/default.3gx` hast, benenne sie zuerst um
 
 Die Texte der App wurden nach diesen Tests überarbeitet. Die neuen Texte wurden nur in einem Emulator geprüft.
 
-**Alles andere wurde nicht auf einem echten System getestet.** Die Schaltfläche **Schriftdateien erstellen** auf Systemen anderer Regionen und die Einstellung mit einer Schrift für alles wurden nur in einem Emulator ausprobiert. Spiele auf älteren Modellen und auf Systemen anderer Regionen wurden nur per Simulation ausprobiert. Andere Versionen des Systems oder von Luma3DS wurden nicht ausprobiert.
+**Alles andere wurde nicht auf einem echten System getestet.** Die Schaltfläche **Schriftdateien erstellen** auf Systemen anderer Regionen und die Einstellung „Einheitsschrift“ wurden nur in einem Emulator ausprobiert. Spiele auf älteren Modellen und auf Systemen anderer Regionen wurden nur per Simulation ausprobiert. Andere Versionen des Systems oder von Luma3DS wurden nicht ausprobiert.
 
 Wenn du es auf einem anderen System ausprobierst, berichte uns bitte in einem Issue, wie es gelaufen ist.
 

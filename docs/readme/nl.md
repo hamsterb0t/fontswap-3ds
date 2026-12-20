@@ -10,7 +10,7 @@ Een 3DS kent alleen de letters van zijn eigen regio goed. Spellen uit andere reg
 |---|---|
 | ![First start](../images/make-nl.png) | ![Ready](../images/ready-nl.png) |
 
-## Wat de app doet
+## Functies
 
 - Leest de regio van een spel bij het starten en verwisselt het gedeelde lettertype in het geheugen
 - Per spel hoef je niets in te stellen. Wil je dat wel, dan zijn er geavanceerde instellingen
@@ -23,7 +23,7 @@ Een 3DS kent alleen de letters van zijn eigen regio goed. Spellen uit andere reg
 1. Je hebt een systeem nodig met [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 of nieuwer.
 2. Download de zip bij **Releases** en kopieer `luma` en `3ds` naar de hoofdmap van de SD-kaart.
 3. Houd SELECT ingedrukt terwijl je het systeem aanzet, zet **Enable game patching** aan en druk op START.
-4. Druk op L + Omlaag + SELECT, zet **Plugin Loader** op **[Enabled]** en kies **Save settings**.
+4. Druk op L + omlaag op het kruis + SELECT, zet **Plugin Loader** op **[Enabled]** en kies **Save settings**.
 5. Open **FontSwap** in de Homebrew Launcher, tik op **Lettertypebestanden maken** en ook op **Regiobestanden maken** als die knop er staat.
 
 Heb je al een andere `luma/plugins/default.3gx`, geef die dan eerst een andere naam. Je kunt er maar één gebruiken.
@@ -33,11 +33,11 @@ Heb je al een andere `luma/plugins/default.3gx`, geef die dan eerst een andere n
 | Systeem | Systeemversie | Luma3DS | Wat er getest is |
 |---|---|---|---|
 | New 3DS (VS) | 11.17.0-50U | 13.3.3 | automatische stand met Koreaanse en Amerikaanse spellen |
-| Oudere 3DS (Korea) | 11.16.0-42K | 13.5 | de knop **Lettertypebestanden maken**. De bestanden waren gelijk aan die van een pc. Op dit systeem zijn geen spellen geprobeerd |
+| Oudere 3DS (Korea) | 11.16.0-42K | 13.5 | de knop **Lettertypebestanden maken**. De bestanden waren identiek aan bestanden die op een pc zijn gemaakt. Op dit systeem zijn geen spellen geprobeerd |
 
 De teksten van de app zijn na deze tests herzien. De nieuwe teksten zijn alleen in een emulator gecontroleerd.
 
-**Verder is er niets op een echt systeem getest.** De knop **Lettertypebestanden maken** op systemen uit andere regio's en de instelling met één lettertype voor alles zijn alleen in een emulator geprobeerd. Spellen op oudere modellen en op systemen uit andere regio's zijn alleen in een simulatie geprobeerd. Andere versies van het systeem of van Luma3DS zijn niet geprobeerd.
+**Verder is er niets op een echt systeem getest.** De knop **Lettertypebestanden maken** op systemen uit andere regio's en de instelling ‘Eén lettertype’ zijn alleen in een emulator geprobeerd. Spellen op oudere modellen en op systemen uit andere regio's zijn alleen in een simulatie geprobeerd. Andere versies van het systeem of van Luma3DS zijn niet geprobeerd.
 
 Probeer je het op een ander systeem, laat ons dan in een issue weten hoe het ging.
 
@@ -47,7 +47,7 @@ Deze repository en de download bevatten geen lettertypen. Deel de lettertypebest
 
 ## Hoe het werkt
 
-Hoe het gedeelde lettertype van de 3DS werkt, hoe de plug-in het verwisselt terwijl andere programma's het lezen, en waarom het HOME-menu zijn letters houdt.
+Hoe het gedeelde lettertype van de 3DS werkt, hoe de plugin het verwisselt terwijl andere programma's het lezen, en waarom het HOME-menu zijn letters houdt.
 
 **[Lees hoe het werkt](../how-it-works/nl.md)**
 
@@ -57,14 +57,14 @@ Zie [docs/BUILD.md](../BUILD.md) (in het Engels).
 
 | Map | Inhoud |
 |---|---|
-| `plugin/` | de plug-in die het lettertype verwisselt als een spel start |
+| `plugin/` | de plugin die het lettertype verwisselt als een spel start |
 | `app/` | de FontSwap-app |
 | `src/`, `include/` | de regels om een lettertype te kiezen (door beide gebruikt) |
-| `tools/` | dezelfde lettertypen maken op een pc, inpakprogramma's voor de plug-in en de download |
+| `tools/` | dezelfde lettertypen maken op een pc, inpakprogramma's voor de plugin en de download |
 | `tests/` | tests die op een pc draaien |
 
 ## Licentie
 
 [MIT License](../../LICENSE). Bibliotheken hebben hun eigen licenties: [THIRD_PARTY.md](../../THIRD_PARTY.md).
 
-Dit is een onofficieel fanproject. Het wordt niet gemaakt of ondersteund door Nintendo. Nintendo 3DS is een handelsmerk van Nintendo. Gebruik is op eigen risico; bewaar een back-up.
+Dit is een onofficieel fanproject. Het wordt niet gemaakt of ondersteund door Nintendo. Nintendo 3DS is een handelsmerk van Nintendo. Gebruik op eigen risico en maak een back-up.

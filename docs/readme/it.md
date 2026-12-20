@@ -23,7 +23,7 @@ Un 3DS sa mostrare bene solo le lettere della propria regione. I giochi di altre
 1. Serve una console con [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 o successivo.
 2. Scarica lo zip da **Releases** e copia `luma` e `3ds` nella cartella principale della scheda SD.
 3. Accendi la console tenendo premuto SELECT, attiva **Enable game patching** e premi START.
-4. Premi L + Giù + SELECT, imposta **Plugin Loader** su **[Enabled]** e scegli **Save settings**.
+4. Premi L + Giù sulla croce direzionale + SELECT, imposta **Plugin Loader** su **[Enabled]** e scegli **Save settings**.
 5. Apri **FontSwap** dall'Homebrew Launcher, tocca **Crea i file dei caratteri** e, se appare, anche **Crea i file di regione**.
 
 Se hai già un altro `luma/plugins/default.3gx`, prima rinominalo. Se ne può usare solo uno.
@@ -37,9 +37,9 @@ Se hai già un altro `luma/plugins/default.3gx`, prima rinominalo. Se ne può us
 
 I testi dell'app sono stati rivisti dopo queste prove. I nuovi testi sono stati controllati solo in un emulatore.
 
-**Nient'altro è stato provato su una console vera.** Il pulsante **Crea i file dei caratteri** su console di altre regioni e l'impostazione con un solo carattere per tutto sono stati provati solo in un emulatore. I giochi sui vecchi modelli e su console di altre regioni sono stati provati solo con una simulazione. Altre versioni del sistema o di Luma3DS non sono state provate.
+**Nient'altro è stato provato su una console vera.** Il pulsante **Crea i file dei caratteri** su console di altre regioni e l'impostazione «Carattere unificato» sono stati provati solo in un emulatore. I giochi sui vecchi modelli e su console di altre regioni sono stati provati solo con una simulazione. Altre versioni del sistema o di Luma3DS non sono state provate.
 
-Se lo provi su un'altra console, facci sapere com'è andata aprendo una issue.
+Se fai una prova su un'altra console, facci sapere com'è andata aprendo una issue.
 
 ## Nessun file di Nintendo
 
@@ -60,7 +60,7 @@ Vedi [docs/BUILD.md](../BUILD.md) (in inglese).
 | `plugin/` | il plugin che cambia il carattere all'avvio di un gioco |
 | `app/` | l'app FontSwap |
 | `src/`, `include/` | le regole per scegliere il carattere (comuni a entrambi) |
-| `tools/` | la stessa creazione dei caratteri per PC, strumenti per preparare il plugin e il pacchetto da pubblicare |
+| `tools/` | lo stesso strumento di creazione dei caratteri, per PC, e gli strumenti per preparare il plugin e il pacchetto da pubblicare |
 | `tests/` | test da eseguire su PC |
 
 ## Licenza

@@ -23,7 +23,7 @@ Une 3DS n'affiche correctement que les caractères de sa propre région. Les jeu
 1. Il vous faut une console avec [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 ou plus récent.
 2. Téléchargez le zip depuis **Releases** et copiez `luma` et `3ds` à la racine de la carte SD.
 3. Allumez la console en maintenant SELECT, activez **Enable game patching** et appuyez sur START.
-4. Appuyez sur L + Bas + SELECT, réglez **Plugin Loader** sur **[Enabled]** et choisissez **Save settings**.
+4. Appuyez sur L + Bas sur la croix directionnelle + SELECT, réglez **Plugin Loader** sur **[Enabled]** et choisissez **Save settings**.
 5. Ouvrez **FontSwap** depuis le Homebrew Launcher, touchez **Créer les fichiers de police**, puis **Créer les fichiers de région** si ce bouton est affiché.
 
 Si vous avez déjà un autre `luma/plugins/default.3gx`, renommez-le d'abord. Un seul peut être utilisé.
@@ -37,7 +37,7 @@ Si vous avez déjà un autre `luma/plugins/default.3gx`, renommez-le d'abord. Un
 
 Les textes affichés par l'application ont été révisés après ces tests. Les nouveaux textes n'ont été vérifiés que dans un émulateur.
 
-**Rien d'autre n'a été testé sur une vraie console.** Le bouton **Créer les fichiers de police** sur des consoles d'autres régions et le réglage avec une seule police pour tout n'ont été essayés que dans un émulateur. Les jeux sur les anciens modèles et sur les consoles d'autres régions n'ont été essayés que par simulation. Les autres versions du système ou de Luma3DS n'ont pas été essayées.
+**Rien d'autre n'a été testé sur une vraie console.** Le bouton **Créer les fichiers de police** sur des consoles d'autres régions et le réglage « Police unifiée » n'ont été essayés que dans un émulateur. Les jeux sur les anciens modèles et sur les consoles d'autres régions n'ont été essayés que par simulation. Les autres versions du système ou de Luma3DS n'ont pas été essayées.
 
 Si vous l'essayez sur une autre console, ouvrez une issue pour nous dire comment cela s'est passé.
 
@@ -60,7 +60,7 @@ Voir [docs/BUILD.md](../BUILD.md) (en anglais).
 | `plugin/` | le plugin qui change la police au lancement d'un jeu |
 | `app/` | l'application FontSwap |
 | `src/`, `include/` | les règles de choix de la police (communes aux deux) |
-| `tools/` | la même création de polices sur PC, préparation du plugin et de l'archive à publier |
+| `tools/` | le même outil de création de polices, pour PC, et les outils qui préparent le plugin et l'archive à publier |
 | `tests/` | tests à exécuter sur PC |
 
 ## Licence

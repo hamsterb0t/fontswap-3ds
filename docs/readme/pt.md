@@ -21,9 +21,9 @@ Uma 3DS só conhece bem as letras da sua região. Os jogos de outras regiões po
 ## Instalação em resumo
 
 1. Precisas de uma consola com [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 ou mais recente.
-2. Descarrega o zip em **Releases** e copia `luma` e `3ds` para a raiz do cartão SD.
+2. Transfere o zip em **Releases** e copia `luma` e `3ds` para a raiz do cartão SD.
 3. Liga a consola mantendo SELECT premido, ativa **Enable game patching** e prime START.
-4. Prime L + Baixo + SELECT, põe **Plugin Loader** em **[Enabled]** e escolhe **Save settings**.
+4. Prime L + Baixo no botão direcional + SELECT, põe **Plugin Loader** em **[Enabled]** e escolhe **Save settings**.
 5. Abre o **FontSwap** no Homebrew Launcher, toca em **Criar ficheiros de tipo de letra** e, se aparecer, também em **Criar ficheiros de região**.
 
 Se já tiveres outro `luma/plugins/default.3gx`, muda-lhe primeiro o nome. Só se pode usar um.
@@ -37,7 +37,7 @@ Se já tiveres outro `luma/plugins/default.3gx`, muda-lhe primeiro o nome. Só s
 
 Os textos da aplicação foram revistos depois destes testes. Os novos textos só foram verificados num emulador.
 
-**Mais nada foi testado numa consola real.** O botão **Criar ficheiros de tipo de letra** em consolas de outras regiões e a definição com um só tipo de letra para tudo foram experimentados apenas num emulador. Os jogos em modelos antigos e em consolas de outras regiões foram experimentados apenas por simulação. Não foram experimentadas outras versões do sistema nem do Luma3DS.
+**Mais nada foi testado numa consola real.** O botão **Criar ficheiros de tipo de letra** em consolas de outras regiões e a definição «Tipo de letra unificado» foram experimentados apenas num emulador. Os jogos em modelos antigos e em consolas de outras regiões foram experimentados apenas por simulação. Não foram experimentadas outras versões do sistema nem do Luma3DS.
 
 Se experimentares noutra consola, abre uma issue para nos contares como correu.
 

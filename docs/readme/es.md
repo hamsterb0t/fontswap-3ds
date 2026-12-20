@@ -23,7 +23,7 @@ Las fuentes de una 3DS solo cubren bien los caracteres de su propia región. Los
 1. Necesitas una consola con [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 o posterior.
 2. Descarga el zip desde **Releases** y copia `luma` y `3ds` en la raíz de la tarjeta SD.
 3. Enciende la consola manteniendo pulsado SELECT, activa **Enable game patching** y pulsa START.
-4. Pulsa L + Abajo + SELECT, pon **Plugin Loader** en **[Enabled]** y elige **Save settings**.
+4. Pulsa L + Abajo en la cruceta + SELECT, pon **Plugin Loader** en **[Enabled]** y elige **Save settings**.
 5. Abre **FontSwap** desde el Homebrew Launcher, toca **Crear archivos de fuentes** y, si aparece, también **Crear archivos de región**.
 
 Si ya tienes otro `luma/plugins/default.3gx`, cámbiale antes el nombre. Solo se puede usar uno.
@@ -37,9 +37,9 @@ Si ya tienes otro `luma/plugins/default.3gx`, cámbiale antes el nombre. Solo se
 
 Los textos de la aplicación se revisaron después de estas pruebas. Los textos nuevos solo se han comprobado en un emulador.
 
-**No se ha probado nada más en una consola real.** El botón **Crear archivos de fuentes** en consolas de otras regiones y el ajuste con una sola fuente para todo se probaron solo en un emulador. Los juegos en modelos antiguos y en consolas de otras regiones se probaron solo mediante simulación. No se probaron otras versiones del sistema ni de Luma3DS.
+**No se ha probado nada más en una consola real.** El botón **Crear archivos de fuentes** en consolas de otras regiones y el ajuste «Fuente unificada» se probaron solo en un emulador. Los juegos en modelos antiguos y en consolas de otras regiones se probaron solo mediante simulación. No se probaron otras versiones del sistema ni de Luma3DS.
 
-Si lo pruebas en otra consola, cuéntanos qué tal te ha ido abriendo una issue.
+Si lo pruebas en otra consola, abre una issue y cuéntanos qué tal te ha ido.
 
 ## Sin archivos de Nintendo
 
