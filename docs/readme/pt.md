@@ -1,0 +1,70 @@
+[English](../../README.md) · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh_cn.md) · [繁體中文](zh_tw.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Español](es.md) · **Português** · [Nederlands](nl.md) · [Русский](ru.md)
+
+# FontSwap para Nintendo 3DS
+
+Uma 3DS só conhece bem as letras da sua região. Os jogos de outras regiões podem mostrar quadrados vazios em vez do texto. O FontSwap dá sozinho a cada jogo um tipo de letra com as letras certas e depois volta a pôr o da consola.
+
+**[Guia passo a passo](../tutorial/pt.md)**: instalação e utilização, com imagens.
+
+| Primeira vez: toca em **Criar ficheiros de tipo de letra** | Depois: mais nada a fazer |
+|---|---|
+| ![First start](../images/make-pt.png) | ![Ready](../images/ready-pt.png) |
+
+## O que faz
+
+- Lê a região de cada jogo quando ele arranca e troca o tipo de letra partilhado na memória
+- Nada para configurar em cada jogo. Se quiseres, há definições avançadas
+- Os ficheiros de tipo de letra são criados **na tua consola**, com os tipos de letra que já lá estão. Não é preciso um PC
+- Nada é escrito na memória interna (NAND). Ao reiniciar, tudo volta ao normal
+- Aplicação em 12 línguas
+
+## Instalação em resumo
+
+1. Precisas de uma consola com [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 ou mais recente.
+2. Descarrega o zip em **Releases** e copia `luma` e `3ds` para a raiz do cartão SD.
+3. Liga a consola mantendo SELECT premido, ativa **Enable game patching** e prime START.
+4. Prime L + Baixo + SELECT, põe **Plugin Loader** em **[Enabled]** e escolhe **Save settings**.
+5. Abre o **FontSwap** no Homebrew Launcher, toca em **Criar ficheiros de tipo de letra** e, se aparecer, também em **Criar ficheiros de região**.
+
+Se já tiveres outro `luma/plugins/default.3gx`, muda-lhe primeiro o nome. Só se pode usar um.
+
+## Consolas testadas
+
+| Consola | Versão do sistema | Luma3DS | O que foi testado |
+|---|---|---|---|
+| New 3DS (EUA) | 11.17.0-50U | 13.3.3 | modo automático com jogos coreanos e americanos |
+| 3DS de modelo antigo (Coreia) | 11.16.0-42K | 13.5 | o botão **Criar ficheiros de tipo de letra**. Os ficheiros eram iguais aos criados num PC. Não foram testados jogos nesta consola |
+
+Os textos da aplicação foram revistos depois destes testes. Os novos textos só foram verificados num emulador.
+
+**Mais nada foi testado numa consola real.** O botão **Criar ficheiros de tipo de letra** em consolas de outras regiões e a definição com um só tipo de letra para tudo foram experimentados apenas num emulador. Os jogos em modelos antigos e em consolas de outras regiões foram experimentados apenas por simulação. Não foram experimentadas outras versões do sistema nem do Luma3DS.
+
+Se experimentares noutra consola, abre uma issue para nos contares como correu.
+
+## Sem ficheiros da Nintendo
+
+Nem este repositório nem a transferência contêm tipos de letra. Não partilhes os ficheiros de tipo de letra criados na tua consola e não os anexes a issues.
+
+## Como funciona
+
+Como funciona o tipo de letra partilhado da 3DS, como o plugin o troca enquanto outros programas o leem e porque é que o Menu HOME mantém as suas letras.
+
+**[Ler como funciona](../how-it-works/pt.md)**
+
+## Para programadores
+
+Vê [docs/BUILD.md](../BUILD.md) (em inglês).
+
+| Pasta | Conteúdo |
+|---|---|
+| `plugin/` | o plugin que troca o tipo de letra quando um jogo arranca |
+| `app/` | a aplicação FontSwap |
+| `src/`, `include/` | as regras para escolher o tipo de letra (usadas por ambos) |
+| `tools/` | a mesma criação de tipos de letra para PC, ferramentas para empacotar o plugin e a versão a publicar |
+| `tests/` | testes que correm num PC |
+
+## Licença
+
+[MIT License](../../LICENSE). As bibliotecas têm as suas próprias licenças: [THIRD_PARTY.md](../../THIRD_PARTY.md).
+
+Este é um projeto de fãs não oficial. Não é feito nem apoiado pela Nintendo. Nintendo 3DS é uma marca da Nintendo. Usa-o por tua conta e risco e guarda uma cópia de segurança.

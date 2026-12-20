@@ -1,0 +1,70 @@
+[English](../../README.md) · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh_cn.md) · [繁體中文](zh_tw.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Español](es.md) · [Português](pt.md) · **Nederlands** · [Русский](ru.md)
+
+# FontSwap voor Nintendo 3DS
+
+Een 3DS kent alleen de letters van zijn eigen regio goed. Spellen uit andere regio's kunnen lege vakjes tonen in plaats van tekst. FontSwap geeft elk spel vanzelf een lettertype met de juiste letters en zet daarna het lettertype van het systeem terug.
+
+**[Stap-voor-staphandleiding](../tutorial/nl.md)**: installatie en gebruik, met afbeeldingen.
+
+| Eerste keer: tik op **Lettertypebestanden maken** | Daarna: niets meer te doen |
+|---|---|
+| ![First start](../images/make-nl.png) | ![Ready](../images/ready-nl.png) |
+
+## Wat de app doet
+
+- Leest de regio van een spel bij het starten en verwisselt het gedeelde lettertype in het geheugen
+- Per spel hoef je niets in te stellen. Wil je dat wel, dan zijn er geavanceerde instellingen
+- De lettertypebestanden worden **op je eigen systeem** gemaakt met de lettertypen die er al in zitten. Je hebt geen pc nodig
+- Er wordt niets in het systeemgeheugen (NAND) geschreven. Na een herstart is alles weer zoals het was
+- App in 12 talen
+
+## Installatie in het kort
+
+1. Je hebt een systeem nodig met [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 of nieuwer.
+2. Download de zip bij **Releases** en kopieer `luma` en `3ds` naar de hoofdmap van de SD-kaart.
+3. Houd SELECT ingedrukt terwijl je het systeem aanzet, zet **Enable game patching** aan en druk op START.
+4. Druk op L + Omlaag + SELECT, zet **Plugin Loader** op **[Enabled]** en kies **Save settings**.
+5. Open **FontSwap** in de Homebrew Launcher, tik op **Lettertypebestanden maken** en ook op **Regiobestanden maken** als die knop er staat.
+
+Heb je al een andere `luma/plugins/default.3gx`, geef die dan eerst een andere naam. Je kunt er maar één gebruiken.
+
+## Geteste systemen
+
+| Systeem | Systeemversie | Luma3DS | Wat er getest is |
+|---|---|---|---|
+| New 3DS (VS) | 11.17.0-50U | 13.3.3 | automatische stand met Koreaanse en Amerikaanse spellen |
+| Oudere 3DS (Korea) | 11.16.0-42K | 13.5 | de knop **Lettertypebestanden maken**. De bestanden waren gelijk aan die van een pc. Op dit systeem zijn geen spellen geprobeerd |
+
+De teksten van de app zijn na deze tests herzien. De nieuwe teksten zijn alleen in een emulator gecontroleerd.
+
+**Verder is er niets op een echt systeem getest.** De knop **Lettertypebestanden maken** op systemen uit andere regio's en de instelling met één lettertype voor alles zijn alleen in een emulator geprobeerd. Spellen op oudere modellen en op systemen uit andere regio's zijn alleen in een simulatie geprobeerd. Andere versies van het systeem of van Luma3DS zijn niet geprobeerd.
+
+Probeer je het op een ander systeem, laat ons dan in een issue weten hoe het ging.
+
+## Geen bestanden van Nintendo
+
+Deze repository en de download bevatten geen lettertypen. Deel de lettertypebestanden die op je systeem zijn gemaakt niet met anderen, en voeg ze niet toe aan issues.
+
+## Hoe het werkt
+
+Hoe het gedeelde lettertype van de 3DS werkt, hoe de plug-in het verwisselt terwijl andere programma's het lezen, en waarom het HOME-menu zijn letters houdt.
+
+**[Lees hoe het werkt](../how-it-works/nl.md)**
+
+## Voor ontwikkelaars
+
+Zie [docs/BUILD.md](../BUILD.md) (in het Engels).
+
+| Map | Inhoud |
+|---|---|
+| `plugin/` | de plug-in die het lettertype verwisselt als een spel start |
+| `app/` | de FontSwap-app |
+| `src/`, `include/` | de regels om een lettertype te kiezen (door beide gebruikt) |
+| `tools/` | dezelfde lettertypen maken op een pc, inpakprogramma's voor de plug-in en de download |
+| `tests/` | tests die op een pc draaien |
+
+## Licentie
+
+[MIT License](../../LICENSE). Bibliotheken hebben hun eigen licenties: [THIRD_PARTY.md](../../THIRD_PARTY.md).
+
+Dit is een onofficieel fanproject. Het wordt niet gemaakt of ondersteund door Nintendo. Nintendo 3DS is een handelsmerk van Nintendo. Gebruik is op eigen risico; bewaar een back-up.

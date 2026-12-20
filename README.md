@@ -1,10 +1,10 @@
-[English](docs/tutorial/en.md) · [한국어](docs/tutorial/ko.md) · [日本語](docs/tutorial/ja.md) · [简体中文](docs/tutorial/zh_cn.md) · [繁體中文](docs/tutorial/zh_tw.md) · [Français](docs/tutorial/fr.md) · [Deutsch](docs/tutorial/de.md) · [Italiano](docs/tutorial/it.md) · [Español](docs/tutorial/es.md) · [Português](docs/tutorial/pt.md) · [Nederlands](docs/tutorial/nl.md) · [Русский](docs/tutorial/ru.md)
+**English** · [한국어](docs/readme/ko.md) · [日本語](docs/readme/ja.md) · [简体中文](docs/readme/zh_cn.md) · [繁體中文](docs/readme/zh_tw.md) · [Français](docs/readme/fr.md) · [Deutsch](docs/readme/de.md) · [Italiano](docs/readme/it.md) · [Español](docs/readme/es.md) · [Português](docs/readme/pt.md) · [Nederlands](docs/readme/nl.md) · [Русский](docs/readme/ru.md)
 
 # FontSwap for Nintendo 3DS
 
 A 3DS has only the letters of its own region. Games from other regions can show empty boxes instead of text. FontSwap gives each game a font that has its letters, by itself, and puts the console's own font back afterwards.
 
-The links at the top open a step-by-step guide in your language.
+**[Step-by-step guide](docs/tutorial/en.md)**: how to install and use it, with pictures.
 
 | First start: touch **Make font files** | After that: nothing else to do |
 |---|---|
@@ -47,9 +47,9 @@ Neither this repository nor the download contains fonts. Please do not share the
 
 ## How it works
 
-How the shared font of the 3DS works, how the plugin exchanges it while other programs read it, and why the HOME Menu keeps its letters:
+How the shared font of the 3DS works, how the plugin exchanges it while other programs read it, and why the HOME Menu keeps its letters.
 
-[English](docs/how-it-works/en.md) · [한국어](docs/how-it-works/ko.md) · [日本語](docs/how-it-works/ja.md) · [简体中文](docs/how-it-works/zh_cn.md) · [繁體中文](docs/how-it-works/zh_tw.md) · [Français](docs/how-it-works/fr.md) · [Deutsch](docs/how-it-works/de.md) · [Italiano](docs/how-it-works/it.md) · [Español](docs/how-it-works/es.md) · [Português](docs/how-it-works/pt.md) · [Nederlands](docs/how-it-works/nl.md) · [Русский](docs/how-it-works/ru.md)
+**[Read how it works](docs/how-it-works/en.md)**
 
 ## For developers
 
