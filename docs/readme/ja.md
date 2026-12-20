@@ -10,6 +10,12 @@
 |---|---|
 | ![First start](../images/make-ja.png) | ![Ready](../images/ready-ja.png) |
 
+アメリカ版本体のフォントで韓国語を表示したようすです。ゲームではなく、エミュレーターで動かした小さなテスト用プログラムです。
+
+| FontSwapなし | FontSwapあり |
+|---|---|
+| ![Without FontSwap](../images/without-fontswap.png) | ![With FontSwap](../images/with-fontswap.png) |
+
 ## できること
 
 - ゲームの起動時に地域を読み取り、メモリー上の共有フォントを入れかえます

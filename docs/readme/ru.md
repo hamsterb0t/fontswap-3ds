@@ -10,6 +10,12 @@
 |---|---|
 | ![First start](../images/make-ru.png) | ![Ready](../images/ready-ru.png) |
 
+Корейский текст со шрифтом американской консоли. Это небольшая тестовая программа в эмуляторе, а не игра:
+
+| Без FontSwap | С FontSwap |
+|---|---|
+| ![Without FontSwap](../images/without-fontswap.png) | ![With FontSwap](../images/with-fontswap.png) |
+
 ## Возможности
 
 - Определяет регион игры при запуске и подменяет общий шрифт в памяти

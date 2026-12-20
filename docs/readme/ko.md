@@ -10,6 +10,12 @@
 |---|---|
 | ![First start](../images/make-ko.png) | ![Ready](../images/ready-ko.png) |
 
+미국판 본체 글꼴로 한국어를 표시한 모습입니다. 게임이 아니라 에뮬레이터에서 실행한 작은 시험 프로그램입니다.
+
+| FontSwap 없이 | FontSwap 사용 |
+|---|---|
+| ![Without FontSwap](../images/without-fontswap.png) | ![With FontSwap](../images/with-fontswap.png) |
+
 ## 할 수 있는 일
 
 - 게임이 시작될 때 그 게임의 지역을 읽고 메모리의 공유 글꼴을 바꿈

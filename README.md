@@ -10,6 +10,12 @@ A 3DS has only the letters of its own region. Games from other regions can show 
 |---|---|
 | ![First start](docs/images/make-en.png) | ![Ready](docs/images/ready-en.png) |
 
+Korean text with the font of an American console. This is a small test program in an emulator, not a game:
+
+| Without FontSwap | With FontSwap |
+|---|---|
+| ![Without FontSwap](docs/images/without-fontswap.png) | ![With FontSwap](docs/images/with-fontswap.png) |
+
 ## What it does
 
 - Reads the region of a game when it starts and swaps the shared font in memory

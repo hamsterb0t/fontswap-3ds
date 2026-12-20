@@ -10,6 +10,12 @@ Uma 3DS só conhece bem as letras da sua região. Os jogos de outras regiões po
 |---|---|
 | ![First start](../images/make-pt.png) | ![Ready](../images/ready-pt.png) |
 
+Texto coreano com o tipo de letra de uma consola dos EUA. É um pequeno programa de teste num emulador, não um jogo:
+
+| Sem o FontSwap | Com o FontSwap |
+|---|---|
+| ![Without FontSwap](../images/without-fontswap.png) | ![With FontSwap](../images/with-fontswap.png) |
+
 ## O que faz
 
 - Lê a região de cada jogo quando ele arranca e troca o tipo de letra partilhado na memória

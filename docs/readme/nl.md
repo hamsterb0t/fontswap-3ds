@@ -10,6 +10,12 @@ Een 3DS kent alleen de letters van zijn eigen regio goed. Spellen uit andere reg
 |---|---|
 | ![First start](../images/make-nl.png) | ![Ready](../images/ready-nl.png) |
 
+Koreaanse tekst met het lettertype van een Amerikaans systeem. Dit is een klein testprogramma in een emulator, geen spel:
+
+| Zonder FontSwap | Met FontSwap |
+|---|---|
+| ![Without FontSwap](../images/without-fontswap.png) | ![With FontSwap](../images/with-fontswap.png) |
+
 ## Functies
 
 - Leest de regio van een spel bij het starten en verwisselt het gedeelde lettertype in het geheugen

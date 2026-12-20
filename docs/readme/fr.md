@@ -10,6 +10,12 @@ Une 3DS n'affiche correctement que les caractères de sa propre région. Les jeu
 |---|---|
 | ![First start](../images/make-fr.png) | ![Ready](../images/ready-fr.png) |
 
+Du texte coréen avec la police d'une console américaine. Il s'agit d'un petit programme de test dans un émulateur, pas d'un jeu :
+
+| Sans FontSwap | Avec FontSwap |
+|---|---|
+| ![Without FontSwap](../images/without-fontswap.png) | ![With FontSwap](../images/with-fontswap.png) |
+
 ## Fonctions
 
 - Lit la région du jeu à son lancement et remplace la police partagée en mémoire

@@ -10,6 +10,12 @@
 |---|---|
 | ![First start](../images/make-zh_tw.png) | ![Ready](../images/ready-zh_tw.png) |
 
+用美版主機的字型顯示韓文。這是在模擬器中執行的小測試程式，不是遊戲：
+
+| 不使用 FontSwap | 使用 FontSwap |
+|---|---|
+| ![Without FontSwap](../images/without-fontswap.png) | ![With FontSwap](../images/with-fontswap.png) |
+
 ## 功能
 
 - 在遊戲啟動時讀取其地區，並更換記憶體中的共用字型

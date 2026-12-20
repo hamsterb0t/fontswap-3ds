@@ -10,6 +10,12 @@ Un 3DS sa mostrare bene solo le lettere della propria regione. I giochi di altre
 |---|---|
 | ![First start](../images/make-it.png) | ![Ready](../images/ready-it.png) |
 
+Testo coreano con il carattere di una console americana. È un piccolo programma di prova in un emulatore, non un gioco:
+
+| Senza FontSwap | Con FontSwap |
+|---|---|
+| ![Without FontSwap](../images/without-fontswap.png) | ![With FontSwap](../images/with-fontswap.png) |
+
 ## Cosa fa
 
 - Legge la regione di un gioco all'avvio e sostituisce il carattere condiviso in memoria

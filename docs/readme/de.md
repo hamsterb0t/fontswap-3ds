@@ -10,6 +10,12 @@ Ein 3DS kennt nur die Schriftzeichen seiner eigenen Region richtig. Spiele aus a
 |---|---|
 | ![First start](../images/make-de.png) | ![Ready](../images/ready-de.png) |
 
+Koreanischer Text mit der Schrift eines US-Systems. Das ist ein kleines Testprogramm in einem Emulator, kein Spiel:
+
+| Ohne FontSwap | Mit FontSwap |
+|---|---|
+| ![Without FontSwap](../images/without-fontswap.png) | ![With FontSwap](../images/with-fontswap.png) |
+
 ## Funktionen
 
 - Liest beim Start eines Spiels dessen Region und tauscht die gemeinsame Schrift im Arbeitsspeicher aus

@@ -10,6 +10,12 @@ Las fuentes de una 3DS solo cubren bien los caracteres de su propia región. Los
 |---|---|
 | ![First start](../images/make-es.png) | ![Ready](../images/ready-es.png) |
 
+Texto coreano con la fuente de una consola de EE. UU. Es un pequeño programa de prueba en un emulador, no un juego:
+
+| Sin FontSwap | Con FontSwap |
+|---|---|
+| ![Without FontSwap](../images/without-fontswap.png) | ![With FontSwap](../images/with-fontswap.png) |
+
 ## Qué hace
 
 - Lee la región de cada juego al iniciarlo y cambia la fuente compartida en la memoria

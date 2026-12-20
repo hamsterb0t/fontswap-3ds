@@ -10,6 +10,12 @@
 |---|---|
 | ![First start](../images/make-zh_cn.png) | ![Ready](../images/ready-zh_cn.png) |
 
+用美版主机的字体显示韩语文字。这是在模拟器中运行的小测试程序，不是游戏：
+
+| 不使用 FontSwap | 使用 FontSwap |
+|---|---|
+| ![Without FontSwap](../images/without-fontswap.png) | ![With FontSwap](../images/with-fontswap.png) |
+
 ## 功能
 
 - 在游戏启动时读取其地区，并更换内存中的共享字体
