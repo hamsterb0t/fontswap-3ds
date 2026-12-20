@@ -1,0 +1,12 @@
+build/
+dist/
+__pycache__/
+*.elf
+*.map
+*.3dsx
+*.3gx
+*.smdh
+*.lst
+*.exe
+*.o
+*.bcfnt
