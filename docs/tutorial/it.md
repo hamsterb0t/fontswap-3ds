@@ -77,7 +77,7 @@ Per le prove sono state usate solo queste console vere:
 |---|---|---|---|
 | New 3DS (USA) | 11.17.0-50U | 13.3.3 | Giochi coreani e americani in modalità automatica. |
 | 3DS vecchio modello (Corea) | 11.16.0-42K | 13.5 | Creazione dei file dei caratteri con il pulsante dell'app (solo su questa console). Su questa console non sono stati provati giochi |
-| New 3DS XL (Europa) | 11.17.0-50E | 13.5 | segnalazione di un utente, non una nostra prova: il pulsante Crea i file dei caratteri funziona. Il carattere coreano della console era stato cancellato; dopo averlo ripristinato ha funzionato |
+| New 3DS XL (Europa) | 11.17.0-50E | 13.5 | il pulsante Crea i file dei caratteri funziona (segnalazione di un utente) |
 
 Le prime due righe sono state provate con la versione 1.0. La versione 1.1 cambia il modo in cui vengono creati i file dei caratteri e ciò che lo schermo mostra in caso di errore; è stata provata solo in un emulatore.
 

@@ -77,7 +77,7 @@ Las pruebas en consolas reales se hicieron solo con:
 |---|---|---|---|
 | New 3DS (EE. UU.) | 11.17.0-50U | 13.3.3 | Juegos coreanos y americanos en modo automático. |
 | 3DS antigua (Corea) | 11.16.0-42K | 13.5 | Crear los archivos de fuentes con el botón de la aplicación (solo en esta consola). No se probaron juegos en ella |
-| New 3DS XL (Europa) | 11.17.0-50E | 13.5 | aviso de un usuario, no una prueba nuestra: el botón Crear archivos de fuentes funciona. La fuente coreana de la consola se había borrado; funcionó después de restaurarla |
+| New 3DS XL (Europa) | 11.17.0-50E | 13.5 | el botón Crear archivos de fuentes funciona (aviso de un usuario) |
 
 Las dos primeras filas se probaron con la versión 1.0. La versión 1.1 cambia cómo se crean los archivos de fuentes y lo que muestra la pantalla cuando falla; solo se ha probado en un emulador.
 

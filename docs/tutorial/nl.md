@@ -77,7 +77,7 @@ Op echte systemen is alleen hiermee getest:
 |---|---|---|---|
 | New 3DS (VS) | 11.17.0-50U | 13.3.3 | Koreaanse en Amerikaanse spellen in de automatische stand. |
 | Oudere 3DS (Korea) | 11.16.0-42K | 13.5 | De lettertypebestanden maken met de knop in de app (alleen op dit systeem). Op dit systeem zijn geen spellen geprobeerd |
-| New 3DS XL (Europa) | 11.17.0-50E | 13.5 | melding van een gebruiker, niet door ons getest: de knop Lettertypebestanden maken werkt. Het Koreaanse lettertype van het systeem was verwijderd; na het terugzetten lukte het |
+| New 3DS XL (Europa) | 11.17.0-50E | 13.5 | de knop Lettertypebestanden maken werkt (melding van een gebruiker) |
 
 De eerste twee regels zijn met versie 1.0 getest. Versie 1.1 verandert hoe de lettertypebestanden worden gemaakt en wat het scherm toont als dat mislukt; dit is alleen in een emulator geprobeerd.
 

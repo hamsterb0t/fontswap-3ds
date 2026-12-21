@@ -40,7 +40,7 @@ Si vous avez déjà un autre `luma/plugins/default.3gx`, renommez-le d'abord. Un
 |---|---|---|---|
 | New 3DS (USA) | 11.17.0-50U | 13.3.3 | jeux coréens et américains en mode automatique |
 | Ancienne 3DS (Corée) | 11.16.0-42K | 13.5 | le bouton **Créer les fichiers de police**. Les fichiers étaient identiques à ceux créés sur un PC. Aucun jeu n'a été essayé sur cette console |
-| New 3DS XL (Europe) | 11.17.0-50E | 13.5 | retour d'un utilisateur, pas un essai de notre part : le bouton **Créer les fichiers de police** fonctionne. La police coréenne de la console avait été supprimée ; cela a marché après sa restauration |
+| New 3DS XL (Europe) | 11.17.0-50E | 13.5 | le bouton **Créer les fichiers de police** fonctionne (retour d'un utilisateur) |
 
 Les essais des deux premières lignes ont été faits avec la version 1.0. La version 1.1 modifie la création des fichiers de police et ce que l'écran affiche en cas d'échec ; cela n'a été essayé que dans un émulateur.
 

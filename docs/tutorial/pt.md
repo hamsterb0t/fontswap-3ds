@@ -77,7 +77,7 @@ Os testes em consolas reais foram feitos apenas com:
 |---|---|---|---|
 | New 3DS (EUA) | 11.17.0-50U | 13.3.3 | Jogos coreanos e americanos em modo automático. |
 | 3DS de modelo antigo (Coreia) | 11.16.0-42K | 13.5 | Criar os ficheiros de tipo de letra com o botão da aplicação (só nesta consola). Não foram testados jogos nela |
-| New 3DS XL (Europa) | 11.17.0-50E | 13.5 | relato de um utilizador, não um teste nosso: o botão Criar ficheiros de tipo de letra funciona. O tipo de letra coreano da consola tinha sido apagado; funcionou depois de o restaurar |
+| New 3DS XL (Europa) | 11.17.0-50E | 13.5 | o botão Criar ficheiros de tipo de letra funciona (relato de um utilizador) |
 
 As duas primeiras linhas foram testadas com a versão 1.0. A versão 1.1 mudou a forma como os ficheiros de tipo de letra são criados e o que o ecrã mostra quando algo falha; isto só foi experimentado num emulador.
 
