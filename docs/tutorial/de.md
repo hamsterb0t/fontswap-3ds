@@ -77,7 +77,8 @@ Getestet wurde nur auf diesen echten Systemen:
 |---|---|---|---|
 | New 3DS (USA) | 11.17.0-50U | 13.3.3 | Koreanische und amerikanische Spiele im automatischen Modus. |
 | Älterer 3DS (Korea) | 11.16.0-42K | 13.5 | Schriftdateien über die Schaltfläche in der App erstellen (nur auf diesem System). Spiele wurden darauf nicht ausprobiert |
+| New 3DS XL (Europa) | 11.17.0-50E | 13.5 | Meldung eines Nutzers, kein eigener Test: Die Schaltfläche Schriftdateien erstellen funktioniert. Die koreanische Schrift des Systems war gelöscht worden; nach dem Wiederherstellen klappte es |
 
-Beide Zeilen wurden mit Version 1.0 getestet. Version 1.1 ändert, wie die Schriftdateien erstellt werden und was der Bildschirm bei einem Fehler anzeigt; das wurde nur im Emulator ausprobiert.
+Die ersten beiden Zeilen wurden mit Version 1.0 getestet. Version 1.1 ändert, wie die Schriftdateien erstellt werden und was der Bildschirm bei einem Fehler anzeigt; das wurde nur im Emulator ausprobiert.
 
 **Alles andere wurde nicht auf einem echten System getestet.** Andere Regionen, Modelle und Versionen wurden höchstens im Emulator oder in einer Simulation ausprobiert. Sichere zuerst die SD Card und berichte uns in einem Issue, wie es gelaufen ist.

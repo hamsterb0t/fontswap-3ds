@@ -40,12 +40,13 @@ If you already have another `luma/plugins/default.3gx`, rename it first. Only on
 |---|---|---|---|
 | New 3DS, USA | 11.17.0-50U | 13.3.3 | automatic mode with Korean and American games |
 | Older 3DS, Korea | 11.16.0-42K | 13.5 | the button **Make font files**. The files were the same as the ones made on a PC. Games were not tried on this console |
+| New 3DS XL, Europe | 11.17.0-50E | 13.5 | a user's report, not our own test: the button **Make font files** works. The console's Korean font had been deleted, and it worked after the font was restored |
 
-Both rows were tested with version 1.0. Version 1.1 changed how the font files are made and what the screen says when that fails; this was tried in an emulator only.
+The first two rows were tested with version 1.0. Version 1.1 changed how the font files are made and what the screen says when that fails; we tried this in an emulator only.
 
 The wording on the app's screens was revised after these tests. The new wording was checked in an emulator only.
 
-**Nothing else has been tested on a real console.** The button **Make font files** on consoles of other regions and the setting with one font for everything were tried in an emulator only. Games on older models and on consoles of other regions were tried by simulation only. Other versions of the system or of Luma3DS were not tried.
+**Nothing else has been tested on a real console.** The button **Make font files** on American, Japanese, Chinese and Taiwanese consoles and the setting with one font for everything were tried in an emulator only. Games on older models and on consoles of other regions were tried by simulation only. Other versions of the system or of Luma3DS were not tried.
 
 If you try it on another console, please open an issue and say how it went.
 

@@ -77,7 +77,8 @@ Les essais sur de vraies consoles ont été faits uniquement avec :
 |---|---|---|---|
 | New 3DS (USA) | 11.17.0-50U | 13.3.3 | Jeux coréens et américains en mode automatique. |
 | Ancienne 3DS (Corée) | 11.16.0-42K | 13.5 | Création des fichiers de police avec le bouton de l'application (sur cette console seulement). Aucun jeu n'y a été essayé |
+| New 3DS XL (Europe) | 11.17.0-50E | 13.5 | retour d'un utilisateur, pas un essai de notre part : le bouton Créer les fichiers de police fonctionne. La police coréenne de la console avait été supprimée ; cela a marché après sa restauration |
 
-Ces deux essais ont été faits avec la version 1.0. La version 1.1 modifie la création des fichiers de police et ce que l'écran affiche en cas d'échec ; cela n'a été essayé que dans un émulateur.
+Les essais des deux premières lignes ont été faits avec la version 1.0. La version 1.1 modifie la création des fichiers de police et ce que l'écran affiche en cas d'échec ; cela n'a été essayé que dans un émulateur.
 
 **Rien d'autre n'a été testé sur une vraie console.** Les autres régions, modèles et versions ont au mieux été essayés dans un émulateur ou par simulation. Faites d'abord une sauvegarde de la carte SD, et ouvrez une issue pour nous dire comment cela s'est passé.

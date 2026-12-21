@@ -40,12 +40,13 @@ Se já tiveres outro `luma/plugins/default.3gx`, muda-lhe primeiro o nome. Só s
 |---|---|---|---|
 | New 3DS (EUA) | 11.17.0-50U | 13.3.3 | modo automático com jogos coreanos e americanos |
 | 3DS de modelo antigo (Coreia) | 11.16.0-42K | 13.5 | o botão **Criar ficheiros de tipo de letra**. Os ficheiros eram iguais aos criados num PC. Não foram testados jogos nesta consola |
+| New 3DS XL (Europa) | 11.17.0-50E | 13.5 | relato de um utilizador, não um teste nosso: o botão **Criar ficheiros de tipo de letra** funciona. O tipo de letra coreano da consola tinha sido apagado; funcionou depois de o restaurar |
 
-As duas linhas foram testadas com a versão 1.0. A versão 1.1 mudou a forma como os ficheiros de tipo de letra são criados e o que o ecrã mostra quando algo falha; isto só foi experimentado num emulador.
+As duas primeiras linhas foram testadas com a versão 1.0. A versão 1.1 mudou a forma como os ficheiros de tipo de letra são criados e o que o ecrã mostra quando algo falha; isto só foi experimentado num emulador.
 
 Os textos da aplicação foram revistos depois destes testes. Os novos textos só foram verificados num emulador.
 
-**Mais nada foi testado numa consola real.** O botão **Criar ficheiros de tipo de letra** em consolas de outras regiões e a definição «Tipo de letra unificado» foram experimentados apenas num emulador. Os jogos em modelos antigos e em consolas de outras regiões foram experimentados apenas por simulação. Não foram experimentadas outras versões do sistema nem do Luma3DS.
+**Mais nada foi testado numa consola real.** O botão **Criar ficheiros de tipo de letra** em consolas americanas, japonesas, chinesas e taiwanesas e a definição «Tipo de letra unificado» foram experimentados apenas num emulador. Os jogos em modelos antigos e em consolas de outras regiões foram experimentados apenas por simulação. Não foram experimentadas outras versões do sistema nem do Luma3DS.
 
 Se experimentares noutra consola, abre uma issue para nos contares como correu.
 
