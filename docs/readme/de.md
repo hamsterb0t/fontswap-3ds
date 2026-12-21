@@ -41,6 +41,8 @@ Wenn du schon eine andere `luma/plugins/default.3gx` hast, benenne sie zuerst um
 | New 3DS (USA) | 11.17.0-50U | 13.3.3 | automatischer Modus mit koreanischen und amerikanischen Spielen |
 | Älterer 3DS (Korea) | 11.16.0-42K | 13.5 | die Schaltfläche **Schriftdateien erstellen**. Die Dateien waren identisch mit den am PC erstellten. Spiele wurden auf diesem System nicht ausprobiert |
 
+Beide Zeilen wurden mit Version 1.0 getestet. Version 1.1 ändert, wie die Schriftdateien erstellt werden und was der Bildschirm bei einem Fehler anzeigt; das wurde nur im Emulator ausprobiert.
+
 Die Texte der App wurden nach diesen Tests überarbeitet. Die neuen Texte wurden nur in einem Emulator geprüft.
 
 **Alles andere wurde nicht auf einem echten System getestet.** Die Schaltfläche **Schriftdateien erstellen** auf Systemen anderer Regionen und die Einstellung „Einheitsschrift“ wurden nur in einem Emulator ausprobiert. Spiele auf älteren Modellen und auf Systemen anderer Regionen wurden nur per Simulation ausprobiert. Andere Versionen des Systems oder von Luma3DS wurden nicht ausprobiert.

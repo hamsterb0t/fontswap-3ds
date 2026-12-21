@@ -16,7 +16,7 @@ Een 3DS kent alleen de letters van zijn eigen regio goed. Een Koreaans spel op e
 
 ## 2. Kopieer de bestanden
 
-1. Download `fontswap-3ds-v1.0.zip` van de pagina Releases en pak het uit.
+1. Download `fontswap-3ds-v1.1.zip` van de pagina Releases en pak het uit.
 2. Zet het systeem uit en plaats de SD-kaart in je pc.
 3. Staat `luma/plugins/default.3gx` al op de SD-kaart, hernoem dat bestand dan eerst. Er kan maar één zo'n plugin tegelijk worden gebruikt.
 4. Kopieer de mappen `luma` en `3ds` uit de zip naar de hoofdmap van de SD-kaart. Voeg de mappen samen als daarom wordt gevraagd.
@@ -77,5 +77,7 @@ Op echte systemen is alleen hiermee getest:
 |---|---|---|---|
 | New 3DS (VS) | 11.17.0-50U | 13.3.3 | Koreaanse en Amerikaanse spellen in de automatische stand. |
 | Oudere 3DS (Korea) | 11.16.0-42K | 13.5 | De lettertypebestanden maken met de knop in de app (alleen op dit systeem). Op dit systeem zijn geen spellen geprobeerd |
+
+Beide regels zijn met versie 1.0 getest. Versie 1.1 verandert hoe de lettertypebestanden worden gemaakt en wat het scherm toont als dat mislukt; dit is alleen in een emulator geprobeerd.
 
 **Verder is er niets op een echt systeem getest.** Andere regio's, modellen en versies zijn hooguit in een emulator of simulatie geprobeerd. Maak eerst een back-up van de SD-kaart en laat ons in een issue weten hoe het ging.

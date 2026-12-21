@@ -5,7 +5,7 @@ You need [devkitPro](https://devkitpro.org/wiki/Getting_Started) with the `3ds-d
 ```
 make -C app
 make -C plugin
-python -I tools/make_release.py --version 1.0
+python -I tools/make_release.py --version 1.1
 ```
 
 The result is `dist/sd` (copy its content to the root of the SD Card) and a zip with the same content.

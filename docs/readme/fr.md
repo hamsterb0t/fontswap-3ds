@@ -41,6 +41,8 @@ Si vous avez déjà un autre `luma/plugins/default.3gx`, renommez-le d'abord. Un
 | New 3DS (USA) | 11.17.0-50U | 13.3.3 | jeux coréens et américains en mode automatique |
 | Ancienne 3DS (Corée) | 11.16.0-42K | 13.5 | le bouton **Créer les fichiers de police**. Les fichiers étaient identiques à ceux créés sur un PC. Aucun jeu n'a été essayé sur cette console |
 
+Ces deux essais ont été faits avec la version 1.0. La version 1.1 modifie la création des fichiers de police et ce que l'écran affiche en cas d'échec ; cela n'a été essayé que dans un émulateur.
+
 Les textes affichés par l'application ont été révisés après ces tests. Les nouveaux textes n'ont été vérifiés que dans un émulateur.
 
 **Rien d'autre n'a été testé sur une vraie console.** Le bouton **Créer les fichiers de police** sur des consoles d'autres régions et le réglage « Police unifiée » n'ont été essayés que dans un émulateur. Les jeux sur les anciens modèles et sur les consoles d'autres régions n'ont été essayés que par simulation. Les autres versions du système ou de Luma3DS n'ont pas été essayées.

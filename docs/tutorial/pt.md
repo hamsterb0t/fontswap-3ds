@@ -16,7 +16,7 @@ Uma 3DS só conhece bem as letras da sua região. Um jogo coreano numa consola a
 
 ## 2. Copia os ficheiros
 
-1. Transfere `fontswap-3ds-v1.0.zip` da página Releases e extrai os ficheiros.
+1. Transfere `fontswap-3ds-v1.1.zip` da página Releases e extrai os ficheiros.
 2. Desliga a consola e põe o cartão SD no PC.
 3. Se já existir `luma/plugins/default.3gx` no cartão SD, muda-lhe primeiro o nome. Só se pode usar um plugin deste tipo de cada vez.
 4. Copia as pastas `luma` e `3ds` do zip para a raiz do cartão SD. Se te for perguntado, junta as pastas.
@@ -77,5 +77,7 @@ Os testes em consolas reais foram feitos apenas com:
 |---|---|---|---|
 | New 3DS (EUA) | 11.17.0-50U | 13.3.3 | Jogos coreanos e americanos em modo automático. |
 | 3DS de modelo antigo (Coreia) | 11.16.0-42K | 13.5 | Criar os ficheiros de tipo de letra com o botão da aplicação (só nesta consola). Não foram testados jogos nela |
+
+As duas linhas foram testadas com a versão 1.0. A versão 1.1 mudou a forma como os ficheiros de tipo de letra são criados e o que o ecrã mostra quando algo falha; isto só foi experimentado num emulador.
 
 **Mais nada foi testado numa consola real.** Outras regiões, modelos e versões foram, no máximo, experimentados num emulador ou por simulação. Faz primeiro uma cópia de segurança do cartão SD e, por favor, abre uma issue para nos contares como correu.

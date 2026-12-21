@@ -16,7 +16,7 @@ A 3DS only has complete fonts for the letters of its own region. For example, a 
 
 ## 2. Copy the files
 
-1. Download `fontswap-3ds-v1.0.zip` from the Releases page and unzip it.
+1. Download `fontswap-3ds-v1.1.zip` from the Releases page and unzip it.
 2. Turn the console off and put the SD Card into your PC.
 3. If the file `luma/plugins/default.3gx` already exists on the SD Card, rename it first. Only one plugin of this kind can be used at a time.
 4. Copy the folders `luma` and `3ds` from the zip to the root of the SD Card. If you are asked, merge the folders.
@@ -77,5 +77,7 @@ Only these real consoles were used for testing:
 |---|---|---|---|
 | New 3DS (USA) | 11.17.0-50U | 13.3.3 | Korean and American games in automatic mode |
 | Older 3DS (Korea) | 11.16.0-42K | 13.5 | Making the font files with the button in the app (tested on this console only). Games were not tried on this console |
+
+Both rows were tested with version 1.0. Version 1.1 changed how the font files are made and what the screen says when that fails; this was tried in an emulator only.
 
 **Nothing else has been tested on a real console.** Other regions, models and versions were only tried in an emulator or a simulation, or not at all. Back up your SD Card first, and please open an issue to tell us how it went.

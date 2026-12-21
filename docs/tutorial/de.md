@@ -16,7 +16,7 @@ Ein 3DS kennt nur die Schriftzeichen seiner eigenen Region richtig. Ein koreanis
 
 ## 2. Dateien kopieren
 
-1. Lade `fontswap-3ds-v1.0.zip` von der Releases-Seite herunter und entpacke es.
+1. Lade `fontswap-3ds-v1.1.zip` von der Releases-Seite herunter und entpacke es.
 2. Schalte das System aus und stecke die SD Card in den PC.
 3. Falls es `luma/plugins/default.3gx` auf der SD Card schon gibt, benenne die Datei zuerst um. Es kann immer nur ein solches Plugin benutzt werden.
 4. Kopiere die Ordner `luma` und `3ds` aus der Zip-Datei in das Hauptverzeichnis der SD Card. Wenn du gefragt wirst, führe die Ordner zusammen.
@@ -77,5 +77,7 @@ Getestet wurde nur auf diesen echten Systemen:
 |---|---|---|---|
 | New 3DS (USA) | 11.17.0-50U | 13.3.3 | Koreanische und amerikanische Spiele im automatischen Modus. |
 | Älterer 3DS (Korea) | 11.16.0-42K | 13.5 | Schriftdateien über die Schaltfläche in der App erstellen (nur auf diesem System). Spiele wurden darauf nicht ausprobiert |
+
+Beide Zeilen wurden mit Version 1.0 getestet. Version 1.1 ändert, wie die Schriftdateien erstellt werden und was der Bildschirm bei einem Fehler anzeigt; das wurde nur im Emulator ausprobiert.
 
 **Alles andere wurde nicht auf einem echten System getestet.** Andere Regionen, Modelle und Versionen wurden höchstens im Emulator oder in einer Simulation ausprobiert. Sichere zuerst die SD Card und berichte uns in einem Issue, wie es gelaufen ist.

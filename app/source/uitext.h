@@ -27,6 +27,7 @@ typedef enum {
     S_MNOTE, S_MSNAP, S_MPLG /* %s */, S_YES, S_MLOG, S_NOLOG, S_BSWAP, S_BRESTORE,
     S_EMAP, S_ECFNT, S_EBIG, S_EMEM, S_EPTR, S_EFAIL /* %s %08lX */, S_EDIFF /* %s */, S_DONE /* %lu */, S_BADINI /* %d */,
     /* font files made on the console */ S_FMAKE, S_FMAKING, S_FMADE,
+    /* and why they could not be */ S_FFAIL, S_FE_ABSENT, S_FE_READ, S_FE_WRITE, S_FE_FULL, S_FE_MAKE, S_FE_PUT /* %s */, S_FE_SPACE /* %lu %lu */,
     S_N
 } UiStr;
 extern const char *const UI_TEXT[UL_N][S_N];

@@ -1,6 +1,7 @@
 /* Shared font block: inspect, load stock/built fonts, relocate and write (GPU copy, as SharedFontTool did).
  * Block layout: 0x80-byte header {u32 state, u32 type, u32 size, ...} then the CFNT with absolute pointers
  * (relocated to the block address + 0x80) and signature "CFNU". */
+#include <errno.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -90,42 +91,70 @@ int sfont_info_get(sfont_info *o) {
     return 0;
 }
 
-static u8 *read_all(FILE *fp, u32 *size) {
+static u8 *read_all(FILE *fp, u32 cap, u32 *size) {
     fseek(fp, 0, SEEK_END);
     long n = ftell(fp);
     rewind(fp);
-    u8 *b = n > 0 ? malloc((size_t)n) : NULL;
+    u8 *b = n > 0 ? malloc((u32)n > cap ? (size_t)n : cap) : NULL;
     if (b && fread(b, 1, (size_t)n, fp) != (size_t)n) { free(b); b = NULL; }
     *size = b ? (u32)n : 0;
     return b;
 }
 
-u8 *sfont_load_file(const char *path, u32 *size) {
+u8 *sfont_load_file_cap(const char *path, u32 cap, u32 *size) {
+    *size = 0;
     FILE *fp = fopen(path, "rb");
     if (!fp) return NULL;
-    u8 *b = read_all(fp, size);
+    u8 *b = read_all(fp, cap, size);
     fclose(fp);
     if (b && memcmp(b, "CFNT", 4)) { free(b); b = NULL; }
     return b;
 }
 
-u8 *sfont_load_nand(font_family fam, u32 *size) {
-    *size = 0;
-    if (R_FAILED(romfsMountFromTitle(fontrule_archive_tid(fam), MEDIATYPE_NAND, "nfont"))) return NULL;
+u8 *sfont_load_file(const char *path, u32 *size) { return sfont_load_file_cap(path, 0, size); }
+
+/* a font that could not be read: is its title installed at all? */
+static int unreadable(u64 tid) {
+    AM_TitleEntry info;
+    return R_FAILED(AM_GetTitleInfo(MEDIATYPE_NAND, 1, &tid, &info)) ? FE_ABSENT : FE_READ;
+}
+
+int sfont_stock(font_family fam, u32 cap, u8 **out, u32 *size, u32 *code) {
+    u64 tid = fontrule_archive_tid(fam);
+    *out = NULL, *size = 0, *code = 0;
+    Result rc = romfsMountFromTitle(tid, MEDIATYPE_NAND, "nfont");
+    if (R_FAILED(rc)) {
+        *code = (u32)rc;
+        return unreadable(tid);
+    }
     char path[64];
     snprintf(path, sizeof path, "nfont:/%s", fontrule_romfs_name(fam));
+    errno = 0;
     FILE *fp = fopen(path, "rb");
     u32 lzsize = 0;
-    u8 *lz = fp ? read_all(fp, &lzsize) : NULL;
+    u8 *lz = fp ? read_all(fp, 0, &lzsize) : NULL;
+    int err = errno;
     if (fp) fclose(fp);
     romfsUnmount("nfont");
-    if (!lz || lzsize < 8 || lz[0] != 0x11) { free(lz); return NULL; }
+    if (!lz || lzsize < 8 || lz[0] != 0x11) {
+        free(lz);
+        *code = (u32)err;
+        return !lz && err == ENOMEM ? FE_MEM : unreadable(tid);
+    }
     u32 n = (lz[1] | lz[2] << 8 | lz[3] << 16);
-    u8 *out = malloc(n);
-    if (out && !decompress_LZ11(out, n, NULL, lz + 4, lzsize - 4)) { free(out); out = NULL; }
+    u8 *b = malloc(n > cap ? n : cap);
+    int why = !b ? FE_MEM : !decompress_LZ11(b, n, NULL, lz + 4, lzsize - 4) ? FE_READ : FE_OK;
     free(lz);
-    if (out) *size = n;
-    return out;
+    if (why) { free(b); return why; }
+    *out = b, *size = n;
+    return FE_OK;
+}
+
+u8 *sfont_load_nand(font_family fam, u32 *size) {
+    u8 *b;
+    u32 code;
+    sfont_stock(fam, 0, &b, size, &code);
+    return b;
 }
 
 int sfont_write(const u8 *cfnt, u32 size, const char *id, char *msg, int cap) {

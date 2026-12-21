@@ -41,6 +41,8 @@ Se hai già un altro `luma/plugins/default.3gx`, prima rinominalo. Se ne può us
 | New 3DS (USA) | 11.17.0-50U | 13.3.3 | modalità automatica con giochi coreani e americani |
 | 3DS vecchio modello (Corea) | 11.16.0-42K | 13.5 | il pulsante **Crea i file dei caratteri**. I file erano identici a quelli creati su un PC. Su questa console non sono stati provati giochi |
 
+Entrambe le righe sono state provate con la versione 1.0. La versione 1.1 cambia il modo in cui vengono creati i file dei caratteri e ciò che lo schermo mostra in caso di errore; è stata provata solo in un emulatore.
+
 I testi dell'app sono stati rivisti dopo queste prove. I nuovi testi sono stati controllati solo in un emulatore.
 
 **Nient'altro è stato provato su una console vera.** Il pulsante **Crea i file dei caratteri** su console di altre regioni e l'impostazione «Carattere unificato» sono stati provati solo in un emulatore. I giochi sui vecchi modelli e su console di altre regioni sono stati provati solo con una simulazione. Altre versioni del sistema o di Luma3DS non sono state provate.

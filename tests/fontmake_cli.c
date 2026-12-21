@@ -26,6 +26,13 @@ int main(int c, char **v) {
         printf("%s rc %d size %lu\n", dual ? "dual" : "uni", rc, (unsigned long)n);
         FILE *f = fopen(v[4 - dual], "wb");
         if (rc || !f || fwrite(o, 1, n, f) != n || fclose(f)) return 1;
+        /* in the std buffer itself, as the app does it: the same bytes */
+        uint8_t *p = malloc(FONTMAKE_LIMIT);
+        size_t m = 0;
+        if (!p || sn > FONTMAKE_LIMIT) return 1;
+        memcpy(p, s, sn);
+        if (fontmake(p, sn, k, kn, dual, p, FONTMAKE_LIMIT, &m) || m != n || memcmp(p, o, n)) return 1;
+        free(p);
     }
     unsigned x = 12345, made = 0, runs = c > 5 ? (unsigned)atoi(v[5]) : 0;
     for (unsigned i = 0; i < runs; i++) {

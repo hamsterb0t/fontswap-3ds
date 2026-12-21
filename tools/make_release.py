@@ -1,6 +1,6 @@
 """Put the files for the SD card together (after building app/ and plugin/):
 
-  python -I tools/make_release.py --version 1.0
+  python -I tools/make_release.py --version 1.1
 
 -> dist/sd/ (copy its contents to the root of the SD card) and dist/fontswap-3ds-v<version>.zip
 """

@@ -16,7 +16,7 @@ Une 3DS n'affiche correctement que les caractères de sa propre région. Par exe
 
 ## 2. Copier les fichiers
 
-1. Téléchargez `fontswap-3ds-v1.0.zip` depuis la page Releases et décompressez-le.
+1. Téléchargez `fontswap-3ds-v1.1.zip` depuis la page Releases et décompressez-le.
 2. Éteignez la console et insérez la carte SD dans votre PC.
 3. Si `luma/plugins/default.3gx` existe déjà sur la carte SD, renommez-le d'abord. Un seul plugin de ce type peut être utilisé à la fois.
 4. Copiez les dossiers `luma` et `3ds` du zip à la racine de la carte SD. Si on vous le demande, fusionnez les dossiers.
@@ -77,5 +77,7 @@ Les essais sur de vraies consoles ont été faits uniquement avec :
 |---|---|---|---|
 | New 3DS (USA) | 11.17.0-50U | 13.3.3 | Jeux coréens et américains en mode automatique. |
 | Ancienne 3DS (Corée) | 11.16.0-42K | 13.5 | Création des fichiers de police avec le bouton de l'application (sur cette console seulement). Aucun jeu n'y a été essayé |
+
+Ces deux essais ont été faits avec la version 1.0. La version 1.1 modifie la création des fichiers de police et ce que l'écran affiche en cas d'échec ; cela n'a été essayé que dans un émulateur.
 
 **Rien d'autre n'a été testé sur une vraie console.** Les autres régions, modèles et versions ont au mieux été essayés dans un émulateur ou par simulation. Faites d'abord une sauvegarde de la carte SD, et ouvrez une issue pour nous dire comment cela s'est passé.

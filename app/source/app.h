@@ -24,10 +24,16 @@ typedef struct {
 
 void slog(const char *fmt, ...); /* appends a line to sdmc:/3ds/fontswap/fontswap.log */
 int sfont_info_get(sfont_info *out);
+/* why a font file could not be made */
+enum { FE_OK, FE_ABSENT, FE_READ, FE_MEM, FE_WRITE, FE_MAKE };
+/* Like sfont_load_nand, in a buffer of at least cap bytes; returns FE_*, *code gets the error number. */
+int sfont_stock(font_family f, u32 cap, u8 **out, u32 *size, u32 *code);
 /* Loads a stock font from the NAND system data archive (decompressed CFNT, malloc'd). */
 u8 *sfont_load_nand(font_family f, u32 *size);
 /* Loads an uncompressed .bcfnt file (malloc'd). */
 u8 *sfont_load_file(const char *path, u32 *size);
+/* The same in a buffer of at least cap bytes. */
+u8 *sfont_load_file_cap(const char *path, u32 cap, u32 *size);
 /* Writes a CFNT (file layout, offsets) into the shared font block. msg gets a status line in the app's language. 0 on success. */
 /* id: font id written to the block tag (0x40 "FSWP"+id) shared with the auto-swap plugin; NULL/invalid = "?" (plugin always rewrites) */
 int sfont_write(const u8 *cfnt, u32 size, const char *id, char *msg, int cap);

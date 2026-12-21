@@ -16,7 +16,7 @@ Un 3DS sa mostrare bene solo le lettere della propria regione. Un gioco coreano 
 
 ## 2. Copia i file
 
-1. Scarica `fontswap-3ds-v1.0.zip` dalla pagina Releases ed estrai i file.
+1. Scarica `fontswap-3ds-v1.1.zip` dalla pagina Releases ed estrai i file.
 2. Spegni la console e inserisci la scheda SD nel PC.
 3. Se sulla scheda SD esiste già `luma/plugins/default.3gx`, prima rinominalo. Si può usare un solo plugin di questo tipo alla volta.
 4. Copia le cartelle `luma` e `3ds` nella cartella principale della scheda SD. Se richiesto, unisci le cartelle.
@@ -77,5 +77,7 @@ Per le prove sono state usate solo queste console vere:
 |---|---|---|---|
 | New 3DS (USA) | 11.17.0-50U | 13.3.3 | Giochi coreani e americani in modalità automatica. |
 | 3DS vecchio modello (Corea) | 11.16.0-42K | 13.5 | Creazione dei file dei caratteri con il pulsante dell'app (solo su questa console). Su questa console non sono stati provati giochi |
+
+Entrambe le righe sono state provate con la versione 1.0. La versione 1.1 cambia il modo in cui vengono creati i file dei caratteri e ciò che lo schermo mostra in caso di errore; è stata provata solo in un emulatore.
 
 **Nient'altro è stato provato su una console vera.** Altre regioni, modelli e versioni sono stati provati al massimo in un emulatore o con una simulazione. Fai prima una copia di backup della scheda SD e facci sapere com'è andata aprendo una issue.

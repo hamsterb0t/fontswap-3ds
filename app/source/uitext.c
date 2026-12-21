@@ -29,6 +29,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_MNOTE] = "재부팅하면 원래 글꼴로 돌아갑니다. HOME도 같은 글꼴을 씁니다.", "교체한 뒤 다시 읽은 글꼴:", "자동 전환 플러그인: %s", "있음", "마지막 기록(plugin.log):", "아직 실행된 적 없음", "선택한 글꼴로 교체", "원래 글꼴로 되돌리기",
     [S_EMAP] = "공유 글꼴을 열지 못했습니다", "글꼴 파일이 아닙니다", "글꼴이 너무 큽니다", "메모리가 부족합니다", "글꼴 파일이 손상되었습니다", "실패: %s (%08lX)", "다시 읽은 내용이 다릅니다 (%s)", "교체했습니다 (%lu KB)", "titles.ini에서 무시한 줄: %d개",
     [S_FMAKE] = "글꼴 파일 만들기", "글꼴 파일을 만드는 중입니다", "글꼴 파일을 만들었습니다",
+    [S_FFAIL] = "글꼴 파일을 만들지 못했습니다", "본체에 이 글꼴이 없습니다", "본체에서 읽지 못했습니다", "SD에 쓰지 못했습니다", "SD 여유 공간이 모자랍니다", "글꼴을 합치지 못했습니다", "%s.bcfnt 파일을 아래 폴더에 넣으면 됩니다", "필요: %lu MB, 남음: %lu MB",
 },
 [UL_EN] = {
     [S_TBASIC] = "Basic", "Games", "Presets", "Manual",
@@ -52,6 +53,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_MNOTE] = "The original font returns after a restart. HOME uses the same font.", "Font read back after the swap:", "Automatic plugin: %s", "found", "Last log entry (plugin.log):", "Has not run yet", "Swap to this font", "Restore original font",
     [S_EMAP] = "Could not open the shared font", "Not a font file", "The font is too large", "Not enough memory", "The font file is damaged", "Failed: %s (%08lX)", "The data read back is different (%s)", "Swapped (%lu KB)", "Lines ignored in titles.ini: %d",
     [S_FMAKE] = "Make font files", "Making font files", "Font files made",
+    [S_FFAIL] = "Could not make the font files", "not on this console", "could not be read from the console", "could not write to the SD Card", "Not enough free space on the SD Card", "could not combine the fonts", "A copy of %s.bcfnt in this folder will do:", "Needed: %lu MB, free: %lu MB",
 },
 [UL_JA] = {
     [S_TBASIC] = "基本", "ゲーム別", "プリセット", "手動",
@@ -75,6 +77,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_MNOTE] = "再起動すると元のフォントに戻ります。HOMEも同じフォントを使います。", "交換後に読み直したフォント:", "自動切りかえプラグイン: %s", "あり", "最後の記録(plugin.log):", "まだ実行されていません", "選んだフォントに交換", "元のフォントに戻す",
     [S_EMAP] = "共有フォントを開けませんでした", "フォントのファイルではありません", "フォントが大きすぎます", "メモリが足りません", "フォントのファイルがこわれています", "失敗: %s (%08lX)", "再読み込みしたデータが一致しません (%s)", "交換しました (%lu KB)", "titles.iniで無視した行: %d",
     [S_FMAKE] = "フォントファイルを作る", "フォントファイルを作っています", "フォントファイルを作りました",
+    [S_FFAIL] = "フォントファイルを作れませんでした", "本体にこのフォントがありません", "本体から読みこめません", "SDに書きこめません", "SDカードの空き容量が足りません", "フォントを合成できません", "%s.bcfnt を次のフォルダに入れてください", "必要: %lu MB、空き: %lu MB",
 },
 [UL_ZH] = {
     [S_TBASIC] = "基本", "各游戏", "预设", "手动",
@@ -98,6 +101,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_MNOTE] = "重新启动后恢复原来的字体。HOME 也使用同一字体。", "更换后重新读取的字体：", "自动切换插件：%s", "有", "最近的记录(plugin.log)：", "还没有运行过", "更换为所选字体", "恢复原来的字体",
     [S_EMAP] = "无法打开共享字体", "不是字体文件", "字体太大", "内存不足", "字体文件已损坏", "失败：%s (%08lX)", "重新读取的内容不同 (%s)", "已更换 (%lu KB)", "titles.ini 中忽略的行：%d",
     [S_FMAKE] = "创建字体文件", "正在创建字体文件", "已创建字体文件",
+    [S_FFAIL] = "无法创建字体文件", "本机没有此字体", "无法从本机读取", "无法写入 SD 卡", "SD 卡剩余空间不足", "无法合并字体", "请将 %s.bcfnt 放入以下文件夹", "需要：%lu MB，剩余：%lu MB",
 },
 [UL_TW] = {
     [S_TBASIC] = "基本", "各遊戲", "預設組", "手動",
@@ -121,6 +125,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_MNOTE] = "重新啟動後恢復原來的字型。HOME 也使用同一字型。", "更換後重新讀取的字型：", "自動切換外掛程式：%s", "有", "最近的記錄(plugin.log)：", "還沒有執行過", "更換為所選字型", "恢復原來的字型",
     [S_EMAP] = "無法開啟共用字型", "不是字型檔案", "字型太大", "記憶體不足", "字型檔案已損壞", "失敗：%s (%08lX)", "重新讀取的內容不同 (%s)", "已更換 (%lu KB)", "titles.ini 中忽略的行：%d",
     [S_FMAKE] = "建立字型檔案", "正在建立字型檔案", "已建立字型檔案",
+    [S_FFAIL] = "無法建立字型檔案", "本機沒有此字型", "無法從本機讀取", "無法寫入 SD 卡", "SD 卡剩餘空間不足", "無法合併字型", "請將 %s.bcfnt 放入以下資料夾", "需要：%lu MB，剩餘：%lu MB",
 },
 [UL_FR] = {
     [S_TBASIC] = "Général", "Jeux", "Profils", "Manuel",
@@ -144,6 +149,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_MNOTE] = "La police d'origine revient au redémarrage. HOME utilise la même police.", "Police relue après le changement :", "Plugin automatique : %s", "présent", "Dernière entrée (plugin.log) :", "Jamais lancé", "Utiliser cette police", "Rétablir l'originale",
     [S_EMAP] = "Impossible d'ouvrir la police partagée", "Ce n'est pas un fichier de police", "La police est trop volumineuse", "Mémoire insuffisante", "Le fichier de police est endommagé", "Échec : %s (%08lX)", "Les données relues sont différentes (%s)", "Police changée (%lu Ko)", "Lignes ignorées dans titles.ini : %d",
     [S_FMAKE] = "Créer les fichiers de police", "Création des fichiers de police", "Fichiers de police créés",
+    [S_FFAIL] = "Impossible de créer les polices", "absente de cette console", "lecture impossible sur la console", "écriture impossible sur la carte SD", "Espace insuffisant sur la carte SD", "fusion des polices impossible", "Copiez %s.bcfnt dans ce dossier :", "Requis : %lu Mo, libre : %lu Mo",
 },
 [UL_DE] = {
     [S_TBASIC] = "Allgemein", "Spiele", "Profile", "Manuell",
@@ -167,6 +173,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_MNOTE] = "Nach einem Neustart ist die Originalschrift zurück. HOME benutzt dieselbe Schrift.", "Nach dem Wechsel gelesene Schrift:", "Automatik-Plugin: %s", "vorhanden", "Letzter Eintrag (plugin.log):", "Noch nicht ausgeführt", "Zu dieser Schrift wechseln", "Original wiederherstellen",
     [S_EMAP] = "Die gemeinsam genutzte Schrift konnte nicht geöffnet werden", "Keine Schriftdatei", "Die Schrift ist zu groß", "Nicht genug Speicher", "Die Schriftdatei ist beschädigt", "Fehlgeschlagen: %s (%08lX)", "Gelesene Daten weichen ab (%s)", "Gewechselt (%lu KB)", "Ignorierte Zeilen in titles.ini: %d",
     [S_FMAKE] = "Schriftdateien erstellen", "Schriftdateien werden erstellt", "Schriftdateien erstellt",
+    [S_FFAIL] = "Schriftdateien nicht erstellt", "auf diesem System nicht vorhanden", "nicht vom System lesbar", "Schreiben auf die SD Card fehlgeschlagen", "Zu wenig Platz auf der SD Card", "Schriften nicht kombinierbar", "Eine Kopie von %s.bcfnt in diesen Ordner:", "Nötig: %lu MB, frei: %lu MB",
 },
 [UL_IT] = {
     [S_TBASIC] = "Generale", "Giochi", "Profili", "Manuale",
@@ -190,6 +197,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_MNOTE] = "Dopo il riavvio torna il carattere originale. HOME usa lo stesso carattere.", "Carattere riletto dopo il cambio:", "Plugin automatico: %s", "presente", "Ultima voce (plugin.log):", "Mai eseguito", "Usa questo carattere", "Ripristina l'originale",
     [S_EMAP] = "Impossibile aprire il carattere condiviso", "Non è un file di caratteri", "Il carattere è troppo grande", "Memoria insufficiente", "Il file dei caratteri è danneggiato", "Non riuscito: %s (%08lX)", "I dati riletti sono diversi (%s)", "Carattere cambiato (%lu KB)", "Righe ignorate in titles.ini: %d",
     [S_FMAKE] = "Crea i file dei caratteri", "Creazione dei file dei caratteri", "File dei caratteri creati",
+    [S_FFAIL] = "Impossibile creare i file dei caratteri", "assente in questa console", "impossibile leggere dalla console", "impossibile scrivere sulla scheda SD", "Spazio insufficiente sulla scheda SD", "impossibile unire i caratteri", "Copia %s.bcfnt in questa cartella:", "Necessari: %lu MB, liberi: %lu MB",
 },
 [UL_ES] = {
     [S_TBASIC] = "Básico", "Juegos", "Perfiles", "Manual",
@@ -213,6 +221,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_MNOTE] = "La fuente original vuelve al reiniciar. HOME usa la misma fuente.", "Fuente leída después del cambio:", "Plugin automático: %s", "presente", "Última entrada (plugin.log):", "Aún no se ha ejecutado", "Usar esta fuente", "Restaurar la original",
     [S_EMAP] = "No se pudo abrir la fuente compartida", "No es un archivo de fuente", "La fuente es demasiado grande", "No hay memoria suficiente", "El archivo de fuente está dañado", "Error: %s (%08lX)", "Los datos leídos son distintos (%s)", "Fuente cambiada (%lu KB)", "Líneas omitidas en titles.ini: %d",
     [S_FMAKE] = "Crear archivos de fuentes", "Creando archivos de fuentes", "Archivos de fuentes creados",
+    [S_FFAIL] = "No se pudieron crear las fuentes", "no está en esta consola", "no se pudo leer de la consola", "no se pudo escribir en la tarjeta SD", "No hay espacio suficiente en la tarjeta SD", "no se pudieron combinar las fuentes", "Copia %s.bcfnt en esta carpeta:", "Necesarios: %lu MB, libres: %lu MB",
 },
 [UL_PT] = {
     [S_TBASIC] = "Básico", "Jogos", "Perfis", "Manual",
@@ -236,6 +245,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_MNOTE] = "O tipo de letra original volta ao reiniciar. O HOME usa o mesmo.", "Tipo de letra lido depois da troca:", "Plugin automático: %s", "presente", "Última entrada (plugin.log):", "Ainda não foi executado", "Usar este tipo de letra", "Repor o original",
     [S_EMAP] = "Não foi possível abrir o tipo de letra partilhado", "Não é um ficheiro de tipo de letra", "O tipo de letra é demasiado grande", "Memória insuficiente", "O ficheiro de tipo de letra está danificado", "Falhou: %s (%08lX)", "Os dados lidos são diferentes (%s)", "Tipo de letra trocado (%lu KB)", "Linhas ignoradas em titles.ini: %d",
     [S_FMAKE] = "Criar ficheiros de tipo de letra", "A criar ficheiros de tipo de letra", "Ficheiros de tipo de letra criados",
+    [S_FFAIL] = "Não foi possível criar os ficheiros", "não existe nesta consola", "não foi possível ler da consola", "não foi possível escrever no cartão SD", "Não há espaço suficiente no cartão SD", "não foi possível juntar os tipos de letra", "Copia %s.bcfnt para esta pasta:", "Necessário: %lu MB, livre: %lu MB",
 },
 [UL_NL] = {
     [S_TBASIC] = "Algemeen", "Spellen", "Profielen", "Handmatig",
@@ -259,6 +269,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_MNOTE] = "Na een herstart is het originele lettertype terug. HOME gebruikt hetzelfde lettertype.", "Lettertype teruggelezen na het wisselen:", "Automatische plugin: %s", "aanwezig", "Laatste regel (plugin.log):", "Nog nooit uitgevoerd", "Dit lettertype gebruiken", "Origineel herstellen",
     [S_EMAP] = "Het gedeelde lettertype kan niet worden geopend", "Dit is geen lettertypebestand", "Het lettertype is te groot", "Niet genoeg geheugen", "Het lettertypebestand is beschadigd", "Mislukt: %s (%08lX)", "De teruggelezen gegevens zijn anders (%s)", "Gewisseld (%lu KB)", "Genegeerde regels in titles.ini: %d",
     [S_FMAKE] = "Lettertypebestanden maken", "Lettertypebestanden worden gemaakt", "Lettertypebestanden gemaakt",
+    [S_FFAIL] = "Lettertypebestanden niet gemaakt", "niet aanwezig op dit systeem", "kan niet van het systeem worden gelezen", "schrijven naar de SD-kaart is mislukt", "Niet genoeg ruimte op de SD-kaart", "lettertypen samenvoegen mislukt", "Zet een kopie van %s.bcfnt in deze map:", "Nodig: %lu MB, vrij: %lu MB",
 },
 [UL_RU] = {
     [S_TBASIC] = "Главное", "Игры", "Профили", "Вручную",
@@ -282,6 +293,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_MNOTE] = "После перезапуска вернётся исходный шрифт. HOME использует его же.", "Шрифт, прочитанный после замены:", "Плагин автозамены: %s", "есть", "Последняя запись (plugin.log):", "Ещё не запускался", "Заменить на этот шрифт", "Вернуть исходный",
     [S_EMAP] = "Не удалось открыть общий шрифт", "Это не файл шрифта", "Шрифт слишком большой", "Не хватает памяти", "Файл шрифта повреждён", "Ошибка: %s (%08lX)", "Прочитанные данные отличаются (%s)", "Заменено (%lu КБ)", "Пропущено строк в titles.ini: %d",
     [S_FMAKE] = "Создать файлы шрифтов", "Создаются файлы шрифтов", "Файлы шрифтов созданы",
+    [S_FFAIL] = "Не удалось создать файлы шрифтов", "нет в этой системе", "не читается из системы", "не удалось записать на карту SD", "Недостаточно места на карте SD", "не удалось объединить шрифты", "Положите копию %s.bcfnt в эту папку:", "Нужно: %lu МБ, свободно: %lu МБ",
 },
 };
 

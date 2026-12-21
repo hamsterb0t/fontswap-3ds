@@ -41,6 +41,8 @@ Heb je al een andere `luma/plugins/default.3gx`, geef die dan eerst een andere n
 | New 3DS (VS) | 11.17.0-50U | 13.3.3 | automatische stand met Koreaanse en Amerikaanse spellen |
 | Oudere 3DS (Korea) | 11.16.0-42K | 13.5 | de knop **Lettertypebestanden maken**. De bestanden waren identiek aan bestanden die op een pc zijn gemaakt. Op dit systeem zijn geen spellen geprobeerd |
 
+Beide regels zijn met versie 1.0 getest. Versie 1.1 verandert hoe de lettertypebestanden worden gemaakt en wat het scherm toont als dat mislukt; dit is alleen in een emulator geprobeerd.
+
 De teksten van de app zijn na deze tests herzien. De nieuwe teksten zijn alleen in een emulator gecontroleerd.
 
 **Verder is er niets op een echt systeem getest.** De knop **Lettertypebestanden maken** op systemen uit andere regio's en de instelling ‘Eén lettertype’ zijn alleen in een emulator geprobeerd. Spellen op oudere modellen en op systemen uit andere regio's zijn alleen in een simulatie geprobeerd. Andere versies van het systeem of van Luma3DS zijn niet geprobeerd.

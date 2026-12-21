@@ -16,7 +16,7 @@ Las fuentes de una 3DS solo cubren bien los caracteres de su propia región. Por
 
 ## 2. Copia los archivos
 
-1. Descarga `fontswap-3ds-v1.0.zip` de la página Releases y descomprímelo.
+1. Descarga `fontswap-3ds-v1.1.zip` de la página Releases y descomprímelo.
 2. Apaga la consola e inserta la tarjeta SD en el PC.
 3. Si ya existe `luma/plugins/default.3gx` en la tarjeta SD, cámbiale primero el nombre. Solo se puede usar un plugin de este tipo a la vez.
 4. Copia las carpetas `luma` y `3ds` del zip a la raíz de la tarjeta SD. Si se te pregunta, combina las carpetas.
@@ -77,5 +77,7 @@ Las pruebas en consolas reales se hicieron solo con:
 |---|---|---|---|
 | New 3DS (EE. UU.) | 11.17.0-50U | 13.3.3 | Juegos coreanos y americanos en modo automático. |
 | 3DS antigua (Corea) | 11.16.0-42K | 13.5 | Crear los archivos de fuentes con el botón de la aplicación (solo en esta consola). No se probaron juegos en ella |
+
+Las dos filas se probaron con la versión 1.0. La versión 1.1 cambia cómo se crean los archivos de fuentes y lo que muestra la pantalla cuando falla; solo se ha probado en un emulador.
 
 **No se ha probado nada más en una consola real.** Las demás regiones, modelos y versiones, como mucho, se han probado en un emulador o mediante simulación. Haz antes una copia de seguridad de la tarjeta SD y cuéntanos qué tal te ha ido abriendo una issue.

@@ -215,7 +215,7 @@ int fontmake(const uint8_t *std, size_t stdlen, const uint8_t *kr, size_t krlen,
 
     size_t at = (stdlen + 3) & ~(size_t)3;
     if (at + 16 + 3 * (size_t)cells + 3 > cap) { rc = -4; goto end; }
-    memcpy(out, std, stdlen);
+    if (out != std) memcpy(out, std, stdlen); /* in place: nothing below reads std's pixels any more */
     memset(out + stdlen, 0, at - stdlen);
     for (unsigned c = 0, i = 0; c < 0x10000; c++) {
         if (w->cell_of[c] == NONE) continue;
