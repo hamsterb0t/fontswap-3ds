@@ -22,7 +22,7 @@ fix_err fix_install(font_family f, void (*step)(int percent), u32 *code);
 int fix_kr_replaced(void); /* 1 = the console has the Korean font title, but surely with another font in it */
 /* Puts the original Korean font over the one that is there. All of it is downloaded and checked first, and the system replaces the
  * title itself: the app never deletes it. FF_OK only when the original font can be read afterwards. The font in memory stays the
- * old one until a restart. FF_LOST: the console is without the font now: it must stay on and this be called again (no download then). */
+ * old one until a restart. FF_LOST: the font is missing or damaged now: the console must stay on and this be called again (no download then). */
 fix_err fix_restore_kr(void (*step)(int percent), u32 *code);
 
 int fix_luma_off(void); /* 1 = a Luma3DS setting that the plugin needs is off */

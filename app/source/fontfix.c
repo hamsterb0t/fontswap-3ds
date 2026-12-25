@@ -310,7 +310,7 @@ int fix_kr_replaced(void) {
     return why == FE_OK && !stock; /* one that cannot be read may well be the original */
 }
 
-/* The original one, downloaded and checked. Kept while the console is without the title: no Wi-Fi is needed to try again. */
+/* The original one, downloaded and checked. Kept while the console is without the font: no Wi-Fi is needed to try again. */
 static u8 *g_kr, g_krhead[FX_CIA_HEAD];
 static size_t g_krnh; /* 0 = not there yet */
 
@@ -347,22 +347,31 @@ static Result kr_put(int over) {
     return AM_FinishCiaInstall(cia);
 }
 
+/* What the console has now: 2 = the original font, 1 = another one, whole, 0 = none, or it cannot be read. A list of titles alone
+ * does not say it: a title can be there and be damaged, or be listed late. */
+static int kr_now(void) {
+    int s = 0;
+    for (int i = 0; i < 3 && !s; i++) {
+        int stock;
+        if (i) svcSleepThread(300000000LL);
+        if (kr_look(&stock) == FE_OK) s = stock == 1 ? 2 : 1;
+    }
+    return s;
+}
+
 /* Everything is in memory and checked before the console is asked to change anything. */
 static fix_err kr_install(u32 *code) {
-    Result r = -1;
-    for (int i = 0; i < 5 && R_FAILED(r); i++) {
-        int none = fix_absent(FONT_KR);
-        if (i > 1 && !none) break; /* the old font is still there: both ways were tried */
+    int now = 1;
+    for (int i = 0; i < 5 && now != 2; i++) {
+        if (i > 1 && now == 1) break; /* the old font is still there and whole: both ways were tried */
         if (i) svcSleepThread(500000000LL);
-        r = kr_put(!i && !none);
-        slog("restore: %s: %08lX", !i && !none ? "overwrite" : none ? "install, title absent" : "install", r);
+        int over = !(i & 1) && !fix_absent(FONT_KR);
+        *code = (u32)kr_put(over);
+        now = kr_now();
+        slog("restore: %s: %08lX, font %s", over ? "overwrite" : "install", *code, now == 2 ? "original" : now ? "another" : "missing or damaged");
+        if (R_SUCCEEDED((Result)*code) && now != 2) *code = 0xE1090000u;
     }
-    *code = (u32)r;
-    if (fix_absent(FONT_KR)) return FF_LOST;
-    if (R_FAILED(r)) return FF_INSTALL;
-    int stock, why = kr_look(&stock);
-    if (stock != 1) { slog("restore: read again: %d", why); *code = 0xE1090000u; return FF_INSTALL; }
-    return FF_OK;
+    return now == 2 ? FF_OK : now ? FF_INSTALL : FF_LOST;
 }
 
 static int power_low(void) {
@@ -380,7 +389,10 @@ fix_err fix_restore_kr(void (*step)(int percent), u32 *code) {
     fix_err e = FF_OK;
     *code = 0;
     g_step = step;
-    if (!g_krnh) { /* not while the title is absent: then only installing helps */
+    if (!g_krnh) { /* not while the console is without the font: then only installing helps */
+        void *room = malloc(0xC00000); /* so that a font that cannot be read afterwards is not for want of memory */
+        free(room);
+        if (!room) return FF_MEM;
         if (power_low()) return FF_POWER;
         if (R_FAILED(FSUSER_GetArchiveResource(&res, SYSTEM_MEDIATYPE_CTR_NAND)) || (u64)res.freeClusters * res.clusterSize < NEED[FONT_KR].size + 0x400000ULL) return FF_NAND;
         u32 *soc = memalign(0x1000, SOC_SIZE);

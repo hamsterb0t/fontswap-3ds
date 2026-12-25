@@ -6,7 +6,7 @@ You need [devkitPro](https://devkitpro.org/wiki/Getting_Started) with the `3ds-d
 make -C plugin
 python -I tools/mk3gx.py plugin/build/fontswap.elf plugin/fontswap.3gx
 make -C app
-python -I tools/make_release.py --version 1.3
+python -I tools/make_release.py --version 1.4
 ```
 
 Build the plugin first: the app carries a copy of it, to put it back when it is missing.
