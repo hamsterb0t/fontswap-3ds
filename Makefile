@@ -15,6 +15,8 @@ test:
 	cd build && ./test_savefile
 	$(CC) $(CFLAGS) app/source/uitext.c tests/test_uitext.c -o build/test_uitext
 	./build/test_uitext
+	$(CC) $(CFLAGS) app/source/fixlib.c tests/test_fixlib.c -o build/test_fixlib
+	./build/test_fixlib
 	$(CC) $(CFLAGS) app/source/fontmake.c tests/fontmake_cli.c -o build/fontmake_cli
 	$(PYTHON) -I tests/test_fontmake.py build/fontmake_cli
 	$(PYTHON) -I tests/test_cfnt.py

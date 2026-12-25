@@ -16,7 +16,7 @@ Uma 3DS só conhece bem as letras da sua região. Um jogo coreano numa consola a
 
 ## 2. Copia os ficheiros
 
-1. Transfere `fontswap-3ds-v1.1.zip` da página Releases e extrai os ficheiros.
+1. Transfere `fontswap-3ds-v1.2.zip` da página Releases e extrai os ficheiros.
 2. Desliga a consola e põe o cartão SD no PC.
 3. Se já existir `luma/plugins/default.3gx` no cartão SD, muda-lhe primeiro o nome. Só se pode usar um plugin deste tipo de cada vez.
 4. Copia as pastas `luma` e `3ds` do zip para a raiz do cartão SD. Se te for perguntado, junta as pastas.
@@ -35,7 +35,7 @@ Uma 3DS só conhece bem as letras da sua região. Um jogo coreano numa consola a
 Os tipos de letra são da Nintendo, por isso não estão na transferência. A aplicação cria os ficheiros com os tipos de letra da tua consola. Não é preciso um PC.
 
 1. Abre o Homebrew Launcher e inicia o **FontSwap**.
-2. Toca em **Criar ficheiros de tipo de letra** e espera até aparecer **Ficheiros de tipo de letra criados**. Não desligues a consola.
+2. O FontSwap cria sozinho os ficheiros de tipo de letra. Espera até aparecer **Ficheiros de tipo de letra criados**. Não desligues a consola. Se faltar um tipo de letra na consola, a aplicação pergunta se o queres instalar: toca em **Instalar**.
 3. Se aparecer o botão **Criar ficheiros de região**, toca nele também. Os jogos de outras regiões precisam destes pequenos ficheiros para arrancar bem.
 4. Quando o ecrã superior mostrar **Tudo pronto. Não é preciso mais nada.**, prime START para sair.
 
@@ -64,7 +64,7 @@ Abre o FontSwap e toca em Criar ficheiros de região. Se continuar a bloquear, p
 Atualiza o Luma3DS para a versão mais recente.
 
 **Não é possível criar os ficheiros de tipo de letra**  
-Verifica se o cartão SD tem espaço livre suficiente e não está protegido contra escrita, e tenta outra vez.
+Verifica se o cartão SD tem espaço livre suficiente e não está protegido contra escrita, e tenta outra vez. Se faltar na consola um tipo de letra necessário, a aplicação pergunta primeiro e depois instala o original a partir do servidor de atualizações da Nintendo (requer Wi-Fi). É a única vez que escreve na memória da consola, e um tipo de letra já existente nunca é substituído.
 
 **Alguns menus mostram letras erradas**  
 Reinicia a consola. O tipo de letra original é carregado de novo.
@@ -79,6 +79,6 @@ Os testes em consolas reais foram feitos apenas com:
 | 3DS de modelo antigo (Coreia) | 11.16.0-42K | 13.5 | Criar os ficheiros de tipo de letra com o botão da aplicação (só nesta consola). Não foram testados jogos nela |
 | New 3DS XL (Europa) | 11.17.0-50E | 13.5 | o botão Criar ficheiros de tipo de letra funciona (relato de um utilizador) |
 
-As duas primeiras linhas foram testadas com a versão 1.0. A versão 1.1 mudou a forma como os ficheiros de tipo de letra são criados e o que o ecrã mostra quando algo falha; isto só foi experimentado num emulador.
+As duas primeiras linhas foram testadas com a versão 1.0. A versão 1.1 mudou a forma como os ficheiros de tipo de letra são criados e o que o ecrã mostra quando algo falha; isto só foi experimentado num emulador. A reparação automática adicionada na versão 1.2 só foi testada num PC, não numa consola.
 
 **Mais nada foi testado numa consola real.** Outras regiões, modelos e versões foram, no máximo, experimentados num emulador ou por simulação. Faz primeiro uma cópia de segurança do cartão SD e, por favor, abre uma issue para nos contares como correu.

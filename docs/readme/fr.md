@@ -21,7 +21,7 @@ Du texte coréen avec la police d'une console américaine. Il s'agit d'un petit 
 - Lit la région du jeu à son lancement et remplace la police partagée en mémoire
 - Rien à régler pour chaque jeu. Des réglages avancés sont disponibles si vous le souhaitez
 - Les fichiers de police sont créés **sur votre console**, à partir des polices qu'elle contient déjà. Aucun PC n'est nécessaire
-- Rien n'est écrit dans la mémoire interne de la console (NAND). Un redémarrage remet tout en place
+- Rien n'est écrit dans la mémoire interne de la console (NAND). Un redémarrage remet tout en place. Si une police nécessaire manque sur la console, l'application demande d'abord votre accord, puis installe celle d'origine depuis le serveur de mise à jour de Nintendo (Wi-Fi requis). C'est le seul cas où elle écrit dans la mémoire de la console, et une police déjà présente n'est jamais remplacée.
 - Application en 12 langues
 
 ## Installation en bref
@@ -30,7 +30,7 @@ Du texte coréen avec la police d'une console américaine. Il s'agit d'un petit 
 2. Téléchargez le zip depuis **Releases** et copiez `luma` et `3ds` à la racine de la carte SD.
 3. Allumez la console en maintenant SELECT, activez **Enable game patching** et appuyez sur START.
 4. Appuyez sur L + Bas sur la croix directionnelle + SELECT, réglez **Plugin Loader** sur **[Enabled]** et choisissez **Save settings**.
-5. Ouvrez **FontSwap** depuis le Homebrew Launcher, touchez **Créer les fichiers de police**, puis **Créer les fichiers de région** si ce bouton est affiché.
+5. Ouvrez **FontSwap** depuis le Homebrew Launcher : il crée lui-même les fichiers de police. Touchez ensuite **Créer les fichiers de région** si ce bouton est affiché.
 
 Si vous avez déjà un autre `luma/plugins/default.3gx`, renommez-le d'abord. Un seul peut être utilisé.
 
@@ -42,7 +42,7 @@ Si vous avez déjà un autre `luma/plugins/default.3gx`, renommez-le d'abord. Un
 | Ancienne 3DS (Corée) | 11.16.0-42K | 13.5 | le bouton **Créer les fichiers de police**. Les fichiers étaient identiques à ceux créés sur un PC. Aucun jeu n'a été essayé sur cette console |
 | New 3DS XL (Europe) | 11.17.0-50E | 13.5 | le bouton **Créer les fichiers de police** fonctionne (retour d'un utilisateur) |
 
-Les essais des deux premières lignes ont été faits avec la version 1.0. La version 1.1 modifie la création des fichiers de police et ce que l'écran affiche en cas d'échec ; cela n'a été essayé que dans un émulateur.
+Les essais des deux premières lignes ont été faits avec la version 1.0. La version 1.1 modifie la création des fichiers de police et ce que l'écran affiche en cas d'échec ; cela n'a été essayé que dans un émulateur. La réparation automatique ajoutée dans la version 1.2 n'a été testée que sur PC, pas sur une console.
 
 Les textes affichés par l'application ont été révisés après ces tests. Les nouveaux textes n'ont été vérifiés que dans un émulateur.
 

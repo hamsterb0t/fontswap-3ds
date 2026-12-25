@@ -22,7 +22,7 @@ int main(void) {
         {S_NOFILE, "%s"}, {S_PRULE, "%s%s"}, {S_PENTRIES, "%d"}, {S_PACTIVE, "%s"}, {S_MYPRESET, "%s"}, {S_REGD, "%s"},
         {S_APPLIED, "%d"}, {S_DELD, "%s"}, {S_RENAMED, "%s"}, {S_RAISED, "%s"}, {S_STOCK, "%s"}, {S_READFAIL, "%s"},
         {S_MKIND, "%s"}, {S_MSIZE, "%lu"}, {S_MGLYPH, "%lu"}, {S_MHAS, "%s"}, {S_MPLG, "%s"}, {S_EFAIL, "%s%08lX"},
-        {S_EDIFF, "%s"}, {S_DONE, "%lu"}, {S_BADINI, "%d"}, {S_FE_PUT, "%s"}, {S_FE_SPACE, "%lu%lu"}};
+        {S_EDIFF, "%s"}, {S_DONE, "%lu"}, {S_BADINI, "%d"}, {S_FE_SPACE, "%lu%lu"}, {S_ENET, "%08lX"}, {S_EINST, "%08lX"}};
     char a[64];
     for (int l = 0; l < UL_N; l++) {
         CHECK(UL_ID[l] && UL_NAME[l] && ui_from_id(UL_ID[l]) == l && ui_from_system(l) == l, "language %d", l);

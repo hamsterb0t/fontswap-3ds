@@ -21,7 +21,7 @@ Koreaanse tekst met het lettertype van een Amerikaans systeem. Dit is een klein 
 - Leest de regio van een spel bij het starten en verwisselt het gedeelde lettertype in het geheugen
 - Per spel hoef je niets in te stellen. Wil je dat wel, dan zijn er geavanceerde instellingen
 - De lettertypebestanden worden **op je eigen systeem** gemaakt met de lettertypen die er al in zitten. Je hebt geen pc nodig
-- Er wordt niets in het systeemgeheugen (NAND) geschreven. Na een herstart is alles weer zoals het was
+- Er wordt niets in het systeemgeheugen (NAND) geschreven. Na een herstart is alles weer zoals het was. Ontbreekt er een lettertype dat de app nodig heeft, dan vraagt de app het eerst en installeert daarna het originele van Nintendo's updateserver (wifi nodig). Alleen dan schrijft de app in het systeemgeheugen, en een lettertype dat er al is, wordt nooit vervangen.
 - App in 12 talen
 
 ## Installatie in het kort
@@ -30,7 +30,7 @@ Koreaanse tekst met het lettertype van een Amerikaans systeem. Dit is een klein 
 2. Download de zip bij **Releases** en kopieer `luma` en `3ds` naar de hoofdmap van de SD-kaart.
 3. Houd SELECT ingedrukt terwijl je het systeem aanzet, zet **Enable game patching** aan en druk op START.
 4. Druk op L + omlaag op het kruis + SELECT, zet **Plugin Loader** op **[Enabled]** en kies **Save settings**.
-5. Open **FontSwap** in de Homebrew Launcher, tik op **Lettertypebestanden maken** en ook op **Regiobestanden maken** als die knop er staat.
+5. Open **FontSwap** in de Homebrew Launcher. De lettertypebestanden maakt het vanzelf. Tik daarna op **Regiobestanden maken** als die knop er staat.
 
 Heb je al een andere `luma/plugins/default.3gx`, geef die dan eerst een andere naam. Je kunt er maar één gebruiken.
 
@@ -42,7 +42,7 @@ Heb je al een andere `luma/plugins/default.3gx`, geef die dan eerst een andere n
 | Oudere 3DS (Korea) | 11.16.0-42K | 13.5 | de knop **Lettertypebestanden maken**. De bestanden waren identiek aan bestanden die op een pc zijn gemaakt. Op dit systeem zijn geen spellen geprobeerd |
 | New 3DS XL (Europa) | 11.17.0-50E | 13.5 | de knop **Lettertypebestanden maken** werkt (melding van een gebruiker) |
 
-De eerste twee regels zijn met versie 1.0 getest. Versie 1.1 verandert hoe de lettertypebestanden worden gemaakt en wat het scherm toont als dat mislukt; dit is alleen in een emulator geprobeerd.
+De eerste twee regels zijn met versie 1.0 getest. Versie 1.1 verandert hoe de lettertypebestanden worden gemaakt en wat het scherm toont als dat mislukt; dit is alleen in een emulator geprobeerd. De automatische reparatie uit versie 1.2 is alleen op een pc getest, niet op een systeem.
 
 De teksten van de app zijn na deze tests herzien. De nieuwe teksten zijn alleen in een emulator gecontroleerd.
 

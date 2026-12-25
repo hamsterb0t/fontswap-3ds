@@ -21,6 +21,7 @@
 #include "savefile.h"
 #include "uitext.h"
 #include "fontmake.h"
+#include "fontfix.h"
 
 /* ---------------------------------------------------------------- settings */
 #define MAX_USER 512 /* = the plugin (g_ustore): titles past this are lost when the app saves titles.ini */
@@ -338,8 +339,10 @@ static const char *home_safe_font(const char *id, char *buf, int cap) {
 /* Auto-swap plugin status for the swap tab: installed where, and the last line of plugin.log. */
 static int g_plg_there;
 static char g_plg_last[160]; /* "" = no log */
+static int g_luma_off, g_fixed; /* Luma3DS settings the plugin needs are off; put right just now: restart */
 static void plugin_status(void) {
     g_plg_there = file_exists("sdmc:/luma/plugins/default.3gx");
+    g_luma_off = fix_luma_off();
     g_plg_last[0] = 0;
     FILE *f = fopen(FS_DIR "/plugin.log", "rb");
     if (!f) return;
@@ -456,6 +459,14 @@ static int g_nwhy;
 static u32 g_need_mb, g_free_mb;
 static void swap_scan(void);
 
+static fix_err g_neterr;         /* why a missing font could not be installed */
+static u32 g_fcode;              /* the number that goes with it */
+static u8 g_fneed;               /* stock fonts (1 << family) this console does not have, nor a copy of them */
+static int g_ask, g_dl = -1;     /* asking whether to get them; percent while getting them */
+static int g_shown;              /* the box is on the screen: the slow work may start */
+static C3D_RenderTarget *g_bot;
+static void draw_note(void);
+
 static void fonts_scan(void) {
     static const struct { const char *n; font_family f; } S[] = {{"std", FONT_STD}, {"kr", FONT_KR}, {"cn", FONT_CN}, {"tw", FONT_TW}};
     char p[80];
@@ -468,7 +479,7 @@ static void fonts_scan(void) {
 #undef JOB
     for (int i = 0; i < g_nfj; i++) {
         snprintf(p, sizeof p, FS_FONTS "/%s.bcfnt", g_fj[i].name);
-        if (g_fj[i].must && !file_exists(p)) g_nofont = 1;
+        if ((g_fj[i].must || file_exists(p)) && !fix_file_ok(p)) g_nofont = 1; /* missing, or there but cut off */
     }
     for (int i = 1; i < g_nfj; i++) /* the needed ones first: on a full card the others must not take their room */
         for (int j = i; j > 0 && g_fj[j].must && !g_fj[j - 1].must; j--) {
@@ -486,32 +497,27 @@ static int fail(const char *font, int why, u32 code) {
     return 0;
 }
 
-/* a stock font to build from: the console's own, else a file of that name put on the SD Card (a console without that font) */
+/* a stock font to build from: the console's own, else a copy of it (fontfix.c) */
 static u8 *font_source(font_family fam, u32 cap, u32 *n) {
     u8 *b;
     u32 code;
-    int why = sfont_stock(fam, cap, &b, n, &code);
-    if (!why) return b;
-    char p[80];
-    snprintf(p, sizeof p, FS_FONTS "/%s.bcfnt", FNAME[fam]);
-    if ((b = sfont_load_file_cap(p, cap, n))) {
-        slog("font %s: from the SD Card (console: %d, %08lX)", FNAME[fam], why, code);
-        return b;
-    }
-    fail(FNAME[fam], why, code);
-    return NULL;
+    int why = fix_load(fam, fontrule_family_of_region(g_region), cap, &b, n, &code);
+    if (why) fail(FNAME[fam], why, code);
+    return b;
 }
 
 /* 1 = the file is there now. Written under another name first, so a half-written font is never taken for a good one. */
 static int font_make(int i) {
     char p[80], tmp[88];
-    u32 n = 0, kn = 0, code = 0;
+    u32 n = 0, kn = 0;
     u8 *out;
     snprintf(p, sizeof p, FS_FONTS "/%s.bcfnt", g_fj[i].name);
-    if (file_exists(p)) return 1;
+    if (fix_file_ok(p)) return 1;
     if (g_fj[i].fam >= 0) {
-        int why = sfont_stock((font_family)g_fj[i].fam, 0, &out, &n, &code);
-        if (why) return fail(FNAME[g_fj[i].fam], why, code);
+        if (!(out = font_source((font_family)g_fj[i].fam, 0, &n))) {
+            if (!g_fj[i].must) remove(p); /* damaged, cannot be made again and can be done without: not reported each time */
+            return 0;
+        }
     } else { /* made inside the buffer of the std font: a second one of 3 MB is more than some consoles have left */
         if (!(out = font_source(FONT_STD, FONTMAKE_LIMIT, &n))) return 0;
         u8 *kr = font_source(FONT_KR, 0, &kn);
@@ -523,6 +529,7 @@ static int font_make(int i) {
         if (rc) { free(out); return fail(g_fj[i].name, rc == -2 ? FE_MEM : FE_MAKE, (u32)-rc); }
         n = (u32)on;
     }
+    remove(p); /* a damaged one */
     snprintf(tmp, sizeof tmp, "%s.tmp", p);
     errno = 0;
     FILE *f = fopen(tmp, "wb");
@@ -538,18 +545,41 @@ static int font_make(int i) {
     return 1;
 }
 
+/* the stock fonts that the needed files are made of and that are nowhere to be had */
+static u8 fonts_absent(void) {
+    char p[80];
+    u8 want = 0, none = 0;
+    for (int i = 0; i < g_nfj; i++) {
+        snprintf(p, sizeof p, FS_FONTS "/%s.bcfnt", g_fj[i].name);
+        if (g_fj[i].must && !fix_file_ok(p)) want |= g_fj[i].fam < 0 ? 1 << FONT_STD | 1 << FONT_KR : 1 << g_fj[i].fam;
+    }
+    for (int f = 0; f < FONT_COUNT; f++) {
+        u32 n, code;
+        u8 *b;
+        if (!(want >> f & 1) || !fix_absent((font_family)f)) continue;
+        if (fix_load((font_family)f, fontrule_family_of_region(g_region), 0, &b, &n, &code)) none |= 1 << f;
+        free(b);
+    }
+    return none;
+}
+
 /* room the needed files still take, against the room left on the SD Card */
 static int sd_has_room(void) {
     static const u32 STOCK[] = {3124592, 2937484, 1400192, 3350100}; /* by font_family */
-    u64 need = 0;
-    char p[80];
+    u64 need = 0, gone = 0;
+    char p[80], tmp[88];
     for (int i = 0; i < g_nfj; i++) {
+        struct stat st;
         snprintf(p, sizeof p, FS_FONTS "/%s.bcfnt", g_fj[i].name);
-        if (g_fj[i].must && !file_exists(p)) need += (g_fj[i].fam < 0 ? FONTMAKE_LIMIT : STOCK[g_fj[i].fam]) + 0x10000;
+        snprintf(tmp, sizeof tmp, "%s.tmp", p);
+        remove(tmp); /* left by a run that was cut off */
+        if (!g_fj[i].must || fix_file_ok(p)) continue;
+        need += (g_fj[i].fam < 0 ? FONTMAKE_LIMIT : STOCK[g_fj[i].fam]) + 0x10000;
+        if (!stat(p, &st)) gone += (u64)st.st_size; /* a damaged one makes room */
     }
     struct statvfs v;
     if (statvfs("sdmc:/", &v)) return 1; /* unknown: try */
-    u64 room = (u64)v.f_bsize * v.f_bavail;
+    u64 room = (u64)v.f_bsize * v.f_bavail + gone;
     if (room >= need) return 1;
     g_need_mb = (u32)((need + 0xFFFFF) >> 20), g_free_mb = (u32)(room >> 20);
     slog("font files: %lu MB needed, %lu MB free", g_need_mb, g_free_mb);
@@ -557,13 +587,42 @@ static int sd_has_room(void) {
 }
 
 static void fonts_start(void) {
-    if (!g_nofont || g_mk >= 0) return;
+    if (!g_nofont || g_mk >= 0 || g_ask) return;
     g_job = J_FONT;
-    g_mk_ok = g_mk_bad = g_nwhy = 0;
+    g_mk_ok = g_mk_bad = g_nwhy = g_shown = 0;
     g_need_mb = 0;
+    g_neterr = FF_OK, g_fcode = 0;
     mkdir(FS_FONTS, 0777);
     if (!sd_has_room()) { g_note = 1; return; }
-    g_mk = 0;
+    g_fneed = fonts_absent();
+    if (g_fneed) g_ask = 1; /* only installing into the console's memory needs a yes */
+    else g_mk = 0;
+}
+
+static void dl_step(int percent) {
+    g_dl = percent;
+    aptMainLoop(); /* answers the system; HOME and sleep are off meanwhile */
+    C2D_TextBufClear(g_buf);
+    C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
+    C2D_TargetClear(g_bot, COL(0xF6, 0xF6, 0xF2));
+    C2D_SceneBegin(g_bot);
+    g_scr = 320;
+    draw_note();
+    C3D_FrameEnd(0);
+}
+
+static void ask_input(u32 k, touchPosition *tp, int touched) {
+    int yes = k & KEY_A || (touched && hit(tp, 30, 140, 126, 28)), no = k & KEY_B || (touched && hit(tp, 164, 140, 126, 28));
+    if (!yes && !no) return;
+    g_ask = 0;
+    if (yes) {
+        aptSetHomeAllowed(false), aptSetSleepAllowed(false);
+        for (int f = 0; f < FONT_COUNT && !g_neterr; f++)
+            if (g_fneed >> f & 1) g_neterr = fix_install((font_family)f, dl_step, &g_fcode);
+        g_dl = -1;
+        aptSetSleepAllowed(true), aptSetHomeAllowed(true);
+    }
+    g_mk = 0; /* also after a no or a failure: the files that do not need it */
 }
 
 static int g_mktotal(void) { return g_job == J_FONT ? g_nfj : g_nneed; }
@@ -604,10 +663,11 @@ static void make_step(void) {
 }
 
 /* on top of a note's white box: button() draws its background below that */
-static void ok_button(float y) {
-    C2D_DrawRectSolid(120, y, 0.5f, 80, 22, BTN);
-    text_mid(160, y + 3, 0.5f, 74, INK, "OK");
+static void note_button(float x, float y, float w, float h, const char *label, u32 bg, u32 fg) {
+    C2D_DrawRectSolid(x, y, 0.5f, w, h, bg);
+    text_mid(x + w / 2, y + (h - 17) / 2, 0.5f, w - 6, fg, label);
 }
+static void ok_button(float y) { note_button(120, y, 80, 22, "OK", BTN, INK); }
 
 /* the result of a font job with files missing: what could not be read or written, and what to do about it */
 static void draw_font_fail(void) {
@@ -626,18 +686,16 @@ static void draw_font_fail(void) {
     } else {
         snprintf(b, sizeof b, tr(S_FAILN), g_mk_bad);
         text_mid(160, y, 0.48f, 290, INK, b);
-        const char *put = NULL;
         for (int i = 0; i < g_nwhy; i++) {
             int why = g_why[i].why;
             const char *what = tr(why == FE_WRITE && g_why[i].code == ENOSPC ? S_FE_FULL : W[why]);
             snprintf(b, sizeof b, "%s: %s (%08lX)", g_why[i].font, what, g_why[i].code);
             text_mid(160, y += 20, 0.45f, 290, INK, b);
-            if (why == FE_ABSENT || why == FE_READ) put = g_why[i].font;
         }
-        if (put) { /* a copy from elsewhere will do */
-            snprintf(b, sizeof b, tr(S_FE_PUT), put);
-            text_mid(160, y += 22, 0.42f, 290, DIM, b);
-            text_mid(160, y + 16, 0.42f, 290, DIM, "SD:/3ds/fontswap/fonts/");
+        if (g_neterr) { /* why the missing font could not be got */
+            const char *t = tr(g_neterr == FF_NET ? S_ENET : g_neterr == FF_NAND ? S_ENAND : g_neterr == FF_MEM ? S_EMEM : S_EINST);
+            snprintf(b, sizeof b, t, g_fcode);
+            text_mid(160, y + 22, 0.45f, 290, red, b);
         }
     }
     ok_button(178);
@@ -645,14 +703,27 @@ static void draw_font_fail(void) {
 
 /* over the bottom screen: working (bar, name of the game) or the result */
 static void draw_note(void) {
-    if (g_mk < 0 && !g_note) return;
-    if (g_mk < 0 && g_job == J_FONT && (g_mk_bad || g_need_mb)) { draw_font_fail(); return; }
-    const u32 red = COL(0xC0, 0x30, 0x30), edge = g_mk >= 0 ? BLUE : g_mk_bad ? red : BTN_ON;
+    if (g_mk < 0 && !g_note && !g_ask && g_dl < 0) return;
+    if (g_mk < 0 && !g_ask && g_dl < 0 && g_job == J_FONT && (g_mk_bad || g_need_mb)) { draw_font_fail(); return; }
+    const u32 red = COL(0xC0, 0x30, 0x30), edge = g_mk >= 0 || g_ask || g_dl >= 0 ? BLUE : g_mk_bad ? red : BTN_ON;
     char b[200];
     C2D_DrawRectSolid(0, 0, 0.5f, 320, 240, C2D_Color32(0, 0, 0, 110));
     C2D_DrawRectSolid(16, 58, 0.5f, 288, 116, edge);
     C2D_DrawRectSolid(19, 61, 0.5f, 282, 110, COL(0xFF, 0xFF, 0xFF));
-    if (g_mk >= 0) {
+    if (g_dl >= 0) {
+        text_mid(160, 68, 0.62f, 270, edge, tr(S_DLING));
+        C2D_DrawRectSolid(34, 98, 0.5f, 252, 14, BTN);
+        C2D_DrawRectSolid(34, 98, 0.5f, 252.0f * g_dl / 100, 14, BTN_ON);
+        snprintf(b, sizeof b, "%d%%", g_dl);
+        text_mid(160, 118, 0.45f, 270, INK, b);
+        text_mid(160, 144, 0.45f, 270, DIM, tr(S_WAIT));
+    } else if (g_ask) {
+        text_mid(160, 68, 0.6f, 270, edge, tr(S_ASK1));
+        text_mid(160, 94, 0.5f, 270, INK, tr(S_ASK2));
+        text_mid(160, 114, 0.5f, 270, INK, tr(S_ASK3));
+        note_button(30, 140, 126, 28, tr(S_GET), BTN_ON, COL(0xFF, 0xFF, 0xFF));
+        note_button(164, 140, 126, 28, tr(S_CANCEL), BTN, INK);
+    } else if (g_mk >= 0) {
         int all = g_mktotal(), i = g_mk < all ? g_mk : all - 1;
         text_mid(160, 68, 0.62f, 270, edge, tr(g_job == J_FONT ? S_FMAKING : S_MAKING));
         C2D_DrawRectSolid(34, 98, 0.5f, 252, 14, BTN);
@@ -745,8 +816,10 @@ static void home_top(void) {
     int font = file_exists(uni ? UNIFIED_FONT : std ? FS_FONTS "/dual_std_kr.bcfnt" : FS_FONTS "/std.bcfnt") ||
                (!uni && std && file_exists(FS_FONTS "/kr.bcfnt"));
     const u32 red = COL(0xC0, 0x30, 0x30);
-    if (!g_plg_there) text(8, 30, 0.55f, red, tr(S_NOPLG));
+    if (g_fixed && font && g_plg_there) text(8, 30, 0.55f, BTN_ON, tr(S_FIXED));
+    else if (!g_plg_there) text(8, 30, 0.55f, red, tr(S_NOPLG));
     else if (!font) text(8, 30, 0.55f, red, tr(S_NOFONT));
+    else if (g_luma_off) text(8, 30, 0.55f, red, tr(S_LOFF));
     else text(8, 30, 0.6f, BTN_ON, tr(S_READY));
     textf(8, 58, 0.5f, INK, tr(S_MODE), tr(uni ? S_MUNI : S_MAUTO));
     text(8, 78, 0.45f, DIM, tr(uni ? S_UNI1 : S_AUTO1));
@@ -771,12 +844,15 @@ static void choice_button(int y, int on, const char *label) {
     button(10, y, 300, 36, b, on ? BTN_ON : BTN, on ? COL(0xFF, 0xFF, 0xFF) : INK);
 }
 
+static int can_fix(void) { return !g_fixed && ((!g_plg_there && fix_has_plugin()) || g_luma_off); }
+
 static void home_bottom(void) {
     int std = fontrule_family_of_region(g_region) == FONT_STD, uni = g_user.unified && std;
     char b[96];
     choice_button(36, !uni, tr(S_MAUTO));
     if (std) choice_button(78, uni, tr(S_MUNI));
     if (g_nofont) button(10, 120, 300, 36, tr(S_FMAKE), BLUE, COL(0xFF, 0xFF, 0xFF)); /* first; then the region files */
+    else if (can_fix()) button(10, 120, 300, 36, tr(S_FIX), BLUE, COL(0xFF, 0xFF, 0xFF));
     else if (g_nneed) button(10, 120, 300, 36, tr(S_MAKE), BLUE, COL(0xFF, 0xFF, 0xFF));
     snprintf(b, sizeof b, ui_now() == UL_EN ? "%s: %s" : "%s (Language): %s", tr(S_LANG), UL_NAME[ui_now()]);
     button(10, 170, 300, 32, b, BTN, INK);
@@ -795,7 +871,12 @@ static void home_input(u32 k, touchPosition *tp, int touched) {
     }
     if (touched && hit(tp, 10, 120, 300, 36)) {
         if (g_nofont) fonts_start();
-        else make_start();
+        else if (can_fix()) {
+            int ok = fix_setup();
+            plugin_status();
+            g_fixed = ok;
+            msg("%s", tr(ok ? S_FIXED : S_SD));
+        } else make_start();
     }
     if (k & KEY_SELECT || (touched && hit(tp, 10, 170, 300, 32))) g_lsel = lang_row();
 }
@@ -1148,7 +1229,10 @@ static void swap_scan(void) {
 static void do_swap(swap_src *s) {
     u32 size = 0;
     slog("swap: %s", s->label);
-    u8 *f = s->nand ? sfont_load_nand(s->fam, &size) : sfont_load_file(s->path, &size);
+    u32 code;
+    u8 *f;
+    if (s->nand) fix_load(s->fam, fontrule_family_of_region(g_region), 0, &f, &size, &code);
+    else f = sfont_load_file(s->path, &size);
     if (!f) { msg(tr(S_READFAIL), s->label); return; }
     char m[120];
     char id[FONTID_MAX];
@@ -1230,6 +1314,7 @@ int main(void) {
     C2D_Prepare();
     C3D_RenderTarget *top = C2D_CreateScreenTarget(GFX_TOP, GFX_LEFT);
     C3D_RenderTarget *bot = C2D_CreateScreenTarget(GFX_BOTTOM, GFX_LEFT);
+    g_bot = bot;
     g_buf = C2D_TextBufNew(8192);
 
     CFGU_SecureInfoGetRegion(&g_region);
@@ -1265,6 +1350,7 @@ int main(void) {
     swap_scan();
     scan_choices();
     if (!g_msg[0]) msg("%s", tr(S_HELP));
+    fonts_start(); /* nothing to press: missing or damaged font files are made right away */
 
     int tab = 0;
     while (aptMainLoop()) {
@@ -1274,7 +1360,10 @@ int main(void) {
         touchPosition tp;
         hidTouchRead(&tp);
         int touched = (k & KEY_TOUCH) != 0;
-        if (g_mk >= 0) make_step(), k = 0, touched = 0;
+        if (g_mk >= 0) {
+            if (g_shown || g_job != J_FONT) make_step();
+            g_shown = 1, k = 0, touched = 0;
+        } else if (g_ask) ask_input(k, &tp, touched), k &= KEY_START, touched = 0;
         else if (g_note && k) g_note = 0, k = 0, touched = 0;
         else if (g_lsel >= 0) lang_input(k, &tp, touched), k = 0, touched = 0;
         if (k & KEY_START) break;

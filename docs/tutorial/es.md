@@ -16,7 +16,7 @@ Las fuentes de una 3DS solo cubren bien los caracteres de su propia región. Por
 
 ## 2. Copia los archivos
 
-1. Descarga `fontswap-3ds-v1.1.zip` de la página Releases y descomprímelo.
+1. Descarga `fontswap-3ds-v1.2.zip` de la página Releases y descomprímelo.
 2. Apaga la consola e inserta la tarjeta SD en el PC.
 3. Si ya existe `luma/plugins/default.3gx` en la tarjeta SD, cámbiale primero el nombre. Solo se puede usar un plugin de este tipo a la vez.
 4. Copia las carpetas `luma` y `3ds` del zip a la raíz de la tarjeta SD. Si se te pregunta, combina las carpetas.
@@ -35,7 +35,7 @@ Las fuentes de una 3DS solo cubren bien los caracteres de su propia región. Por
 Las fuentes pertenecen a Nintendo, así que no se incluyen en la descarga. La aplicación crea los archivos a partir de las fuentes de tu consola. No hace falta un PC.
 
 1. Abre el Homebrew Launcher e inicia **FontSwap**.
-2. Toca **Crear archivos de fuentes** y espera hasta que aparezca **Archivos de fuentes creados**. No apagues la consola.
+2. FontSwap crea los archivos de fuentes por sí solo. Espera hasta que aparezca **Archivos de fuentes creados**. No apagues la consola. Si a la consola le falta una fuente, la aplicación pregunta si quieres instalarla: toca **Instalar**.
 3. Si aparece el botón **Crear archivos de región**, tócalo también. Los juegos de otras regiones necesitan estos pequeños archivos para iniciarse correctamente.
 4. Cuando en la pantalla superior aparezca **Todo listo. No hace falta nada más.**, pulsa START para salir.
 
@@ -64,7 +64,7 @@ Abre FontSwap y toca Crear archivos de región. Si se sigue colgando, pon Plugin
 Actualiza Luma3DS a la última versión.
 
 **No se pueden crear los archivos de fuentes**  
-Comprueba que la tarjeta SD tiene suficiente espacio libre y que no está protegida contra escritura, y vuelve a intentarlo.
+Comprueba que la tarjeta SD tiene suficiente espacio libre y que no está protegida contra escritura, y vuelve a intentarlo. Si a la consola le falta una fuente necesaria, la aplicación pregunta primero y luego instala la original desde el servidor de actualizaciones de Nintendo (requiere Wi-Fi). Es la única vez que escribe en la memoria de la consola, y nunca sustituye una fuente que ya esté.
 
 **Algunos menús muestran caracteres incorrectos**  
 Reinicia la consola. Así se vuelve a cargar la fuente original.
@@ -79,6 +79,6 @@ Las pruebas en consolas reales se hicieron solo con:
 | 3DS antigua (Corea) | 11.16.0-42K | 13.5 | Crear los archivos de fuentes con el botón de la aplicación (solo en esta consola). No se probaron juegos en ella |
 | New 3DS XL (Europa) | 11.17.0-50E | 13.5 | el botón Crear archivos de fuentes funciona (aviso de un usuario) |
 
-Las dos primeras filas se probaron con la versión 1.0. La versión 1.1 cambia cómo se crean los archivos de fuentes y lo que muestra la pantalla cuando falla; solo se ha probado en un emulador.
+Las dos primeras filas se probaron con la versión 1.0. La versión 1.1 cambia cómo se crean los archivos de fuentes y lo que muestra la pantalla cuando falla; solo se ha probado en un emulador. La reparación automática añadida en la versión 1.2 solo se ha probado en un PC, no en una consola.
 
 **No se ha probado nada más en una consola real.** Las demás regiones, modelos y versiones, como mucho, se han probado en un emulador o mediante simulación. Haz antes una copia de seguridad de la tarjeta SD y cuéntanos qué tal te ha ido abriendo una issue.

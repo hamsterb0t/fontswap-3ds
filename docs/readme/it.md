@@ -21,7 +21,7 @@ Testo coreano con il carattere di una console americana. È un piccolo programma
 - Legge la regione di un gioco all'avvio e sostituisce il carattere condiviso in memoria
 - Niente da impostare per ogni gioco. Se vuoi, ci sono le impostazioni avanzate
 - I file dei caratteri vengono creati **sulla tua console**, a partire dai caratteri già presenti al suo interno. Non serve un PC
-- Non scrive nulla nella memoria interna della console (NAND). Un riavvio riporta tutto com'era
+- Non scrive nulla nella memoria interna della console (NAND). Un riavvio riporta tutto com'era. Se nella console manca un carattere necessario, l'app chiede prima conferma e poi installa quello originale dal server di aggiornamento di Nintendo (serve il Wi-Fi). È l'unico caso in cui scrive nella memoria della console, e un carattere già presente non viene mai sostituito.
 - App in 12 lingue
 
 ## Installazione in breve
@@ -30,7 +30,7 @@ Testo coreano con il carattere di una console americana. È un piccolo programma
 2. Scarica lo zip da **Releases** e copia `luma` e `3ds` nella cartella principale della scheda SD.
 3. Accendi la console tenendo premuto SELECT, attiva **Enable game patching** e premi START.
 4. Premi L + Giù sulla croce direzionale + SELECT, imposta **Plugin Loader** su **[Enabled]** e scegli **Save settings**.
-5. Apri **FontSwap** dall'Homebrew Launcher, tocca **Crea i file dei caratteri** e, se appare, anche **Crea i file di regione**.
+5. Apri **FontSwap** dall'Homebrew Launcher: crea da solo i file dei caratteri. Poi tocca **Crea i file di regione**, se appare.
 
 Se hai già un altro `luma/plugins/default.3gx`, prima rinominalo. Se ne può usare solo uno.
 
@@ -42,7 +42,7 @@ Se hai già un altro `luma/plugins/default.3gx`, prima rinominalo. Se ne può us
 | 3DS vecchio modello (Corea) | 11.16.0-42K | 13.5 | il pulsante **Crea i file dei caratteri**. I file erano identici a quelli creati su un PC. Su questa console non sono stati provati giochi |
 | New 3DS XL (Europa) | 11.17.0-50E | 13.5 | il pulsante **Crea i file dei caratteri** funziona (segnalazione di un utente) |
 
-Le prime due righe sono state provate con la versione 1.0. La versione 1.1 cambia il modo in cui vengono creati i file dei caratteri e ciò che lo schermo mostra in caso di errore; è stata provata solo in un emulatore.
+Le prime due righe sono state provate con la versione 1.0. La versione 1.1 cambia il modo in cui vengono creati i file dei caratteri e ciò che lo schermo mostra in caso di errore; è stata provata solo in un emulatore. La riparazione automatica aggiunta nella versione 1.2 è stata provata solo su PC, non su una console.
 
 I testi dell'app sono stati rivisti dopo queste prove. I nuovi testi sono stati controllati solo in un emulatore.
 

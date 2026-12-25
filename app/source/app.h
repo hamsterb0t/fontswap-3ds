@@ -30,6 +30,8 @@ enum { FE_OK, FE_ABSENT, FE_READ, FE_MEM, FE_WRITE, FE_MAKE };
 int sfont_stock(font_family f, u32 cap, u8 **out, u32 *size, u32 *code);
 /* Loads a stock font from the NAND system data archive (decompressed CFNT, malloc'd). */
 u8 *sfont_load_nand(font_family f, u32 *size);
+/* The font the console itself put into the shared block (CFNT in a buffer of at least cap bytes); NULL if it is another family or was swapped. */
+u8 *sfont_load_shared(font_family f, u32 cap, u32 *size);
 /* Loads an uncompressed .bcfnt file (malloc'd). */
 u8 *sfont_load_file(const char *path, u32 *size);
 /* The same in a buffer of at least cap bytes. */

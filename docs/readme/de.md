@@ -21,7 +21,7 @@ Koreanischer Text mit der Schrift eines US-Systems. Das ist ein kleines Testprog
 - Liest beim Start eines Spiels dessen Region und tauscht die gemeinsame Schrift im Arbeitsspeicher aus
 - Für einzelne Spiele ist nichts einzustellen. Wer möchte, findet erweiterte Einstellungen
 - Die Schriftdateien werden **auf deinem System** aus den Schriften erstellt, die schon darin sind. Ein PC ist nicht nötig
-- In den Systemspeicher (NAND) wird nichts geschrieben. Ein Neustart stellt alles wieder her
+- In den Systemspeicher (NAND) wird nichts geschrieben. Ein Neustart stellt alles wieder her. Fehlt auf dem System eine Schrift, die die App braucht, fragt sie zuerst und installiert dann das Original von Nintendos Update-Server (WLAN nötig). Nur dann schreibt sie in den Systemspeicher, und eine vorhandene Schrift wird nie ersetzt.
 - App in 12 Sprachen
 
 ## Installation in Kürze
@@ -30,7 +30,7 @@ Koreanischer Text mit der Schrift eines US-Systems. Das ist ein kleines Testprog
 2. Lade die Zip-Datei unter **Releases** herunter und kopiere `luma` und `3ds` ins Hauptverzeichnis der SD Card.
 3. Halte beim Einschalten SELECT gedrückt, aktiviere **Enable game patching** und drücke START.
 4. Drücke L + Steuerkreuz unten + SELECT, stelle **Plugin Loader** auf **[Enabled]** und wähle **Save settings**.
-5. Öffne **FontSwap** im Homebrew Launcher, tippe auf **Schriftdateien erstellen** und auch auf **Regionsdateien erstellen**, falls es angezeigt wird.
+5. Öffne **FontSwap** im Homebrew Launcher. Die Schriftdateien erstellt es von selbst. Tippe danach auf **Regionsdateien erstellen**, falls es angezeigt wird.
 
 Wenn du schon eine andere `luma/plugins/default.3gx` hast, benenne sie zuerst um. Es kann nur eine benutzt werden.
 
@@ -42,7 +42,7 @@ Wenn du schon eine andere `luma/plugins/default.3gx` hast, benenne sie zuerst um
 | Älterer 3DS (Korea) | 11.16.0-42K | 13.5 | die Schaltfläche **Schriftdateien erstellen**. Die Dateien waren identisch mit den am PC erstellten. Spiele wurden auf diesem System nicht ausprobiert |
 | New 3DS XL (Europa) | 11.17.0-50E | 13.5 | die Schaltfläche **Schriftdateien erstellen** funktioniert (Meldung eines Nutzers) |
 
-Die ersten beiden Zeilen wurden mit Version 1.0 getestet. Version 1.1 ändert, wie die Schriftdateien erstellt werden und was der Bildschirm bei einem Fehler anzeigt; das wurde nur im Emulator ausprobiert.
+Die ersten beiden Zeilen wurden mit Version 1.0 getestet. Version 1.1 ändert, wie die Schriftdateien erstellt werden und was der Bildschirm bei einem Fehler anzeigt; das wurde nur im Emulator ausprobiert. Die automatische Reparatur aus Version 1.2 wurde nur am PC getestet, nicht auf einem System.
 
 Die Texte der App wurden nach diesen Tests überarbeitet. Die neuen Texte wurden nur in einem Emulator geprüft.
 

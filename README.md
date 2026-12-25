@@ -21,7 +21,7 @@ Korean text with the font of an American console. This is a small test program i
 - Reads the region of a game when it starts and swaps the shared font in memory
 - Nothing to set up for each game. Advanced settings are there if you want them
 - The font files are made **on your console**, from the fonts already inside it. No PC needed
-- Nothing is written to the NAND. After a restart everything is as before
+- Nothing is written to the NAND. After a restart everything is as before. If a font the app needs is missing from the console, the app asks first and then installs Nintendo's original one from its update server (Wi-Fi needed). This is the only time it writes to the console's memory, and a font that is there is never replaced.
 - App in 12 languages
 
 ## Install in short
@@ -30,7 +30,7 @@ Korean text with the font of an American console. This is a small test program i
 2. Download the zip from **Releases** and copy `luma` and `3ds` to the root of the SD Card.
 3. Hold SELECT while turning the console on, switch on **Enable game patching** and press START.
 4. Press L + Down + SELECT, set **Plugin Loader** to **[Enabled]** and choose **Save settings**.
-5. Open **FontSwap** from the Homebrew Launcher, touch **Make font files**, and **Make region files** if it is shown.
+5. Open **FontSwap** from the Homebrew Launcher. It makes the font files by itself. Then touch **Make region files** if it is shown.
 
 If you already have another `luma/plugins/default.3gx`, rename it first. Only one can be used.
 
@@ -42,7 +42,7 @@ If you already have another `luma/plugins/default.3gx`, rename it first. Only on
 | Older 3DS, Korea | 11.16.0-42K | 13.5 | the button **Make font files**. The files were the same as the ones made on a PC. Games were not tried on this console |
 | New 3DS XL, Europe | 11.17.0-50E | 13.5 | the button **Make font files** works (a user's report) |
 
-The first two rows were tested with version 1.0. Version 1.1 changed how the font files are made and what the screen says when that fails; we tried this in an emulator only.
+The first two rows were tested with version 1.0. Version 1.1 changed how the font files are made and what the screen says when that fails; we tried this in an emulator only. The automatic repair added in version 1.2 was only tested on a PC, not on a console.
 
 The wording on the app's screens was revised after these tests. The new wording was checked in an emulator only.
 

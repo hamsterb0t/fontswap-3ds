@@ -16,7 +16,7 @@ A 3DS only has complete fonts for the letters of its own region. For example, a 
 
 ## 2. Copy the files
 
-1. Download `fontswap-3ds-v1.1.zip` from the Releases page and unzip it.
+1. Download `fontswap-3ds-v1.2.zip` from the Releases page and unzip it.
 2. Turn the console off and put the SD Card into your PC.
 3. If the file `luma/plugins/default.3gx` already exists on the SD Card, rename it first. Only one plugin of this kind can be used at a time.
 4. Copy the folders `luma` and `3ds` from the zip to the root of the SD Card. If you are asked, merge the folders.
@@ -35,7 +35,7 @@ A 3DS only has complete fonts for the letters of its own region. For example, a 
 The fonts belong to Nintendo, so they are not included in the download. The app makes the files from the fonts on your own console. No PC is needed.
 
 1. Open the Homebrew Launcher and start **FontSwap**.
-2. Touch **Make font files** and wait until it says **Font files made**. Do not turn the power off.
+2. FontSwap makes the font files by itself. Wait until it says **Font files made**. Do not turn the power off. If a font is missing from the console, the app asks whether to install it: touch **Install**.
 3. If the **Make region files** button is shown, touch it too. Games from other regions need these small files to start correctly.
 4. When the top screen says **All set. Nothing else to do.**, press START to quit.
 
@@ -64,7 +64,7 @@ Open FontSwap and touch Make region files. If the game still freezes, set Plugin
 Update Luma3DS to the newest version.
 
 **Making the font files fails**  
-Check that the SD Card has enough free space and is not write-protected, then try again.
+Check that the SD Card has enough free space and is not write-protected, then try again. If a font the app needs is missing from the console, the app asks first and then installs Nintendo's original one from its update server (Wi-Fi needed). This is the only time it writes to the console's memory, and a font that is there is never replaced.
 
 **Some menus show the wrong letters**  
 Restart the console. This loads the original font again.
@@ -79,6 +79,6 @@ Only these real consoles were used for testing:
 | Older 3DS (Korea) | 11.16.0-42K | 13.5 | Making the font files with the button in the app (tested on this console only). Games were not tried on this console |
 | New 3DS XL, Europe | 11.17.0-50E | 13.5 | the button Make font files works (a user's report) |
 
-The first two rows were tested with version 1.0. Version 1.1 changed how the font files are made and what the screen says when that fails; we tried this in an emulator only.
+The first two rows were tested with version 1.0. Version 1.1 changed how the font files are made and what the screen says when that fails; we tried this in an emulator only. The automatic repair added in version 1.2 was only tested on a PC, not on a console.
 
 **Nothing else has been tested on a real console.** Other regions, models and versions were only tried in an emulator or a simulation, or not at all. Back up your SD Card first, and please open an issue to tell us how it went.

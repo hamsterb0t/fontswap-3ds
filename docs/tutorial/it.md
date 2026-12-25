@@ -16,7 +16,7 @@ Un 3DS sa mostrare bene solo le lettere della propria regione. Un gioco coreano 
 
 ## 2. Copia i file
 
-1. Scarica `fontswap-3ds-v1.1.zip` dalla pagina Releases ed estrai i file.
+1. Scarica `fontswap-3ds-v1.2.zip` dalla pagina Releases ed estrai i file.
 2. Spegni la console e inserisci la scheda SD nel PC.
 3. Se sulla scheda SD esiste già `luma/plugins/default.3gx`, prima rinominalo. Si può usare un solo plugin di questo tipo alla volta.
 4. Copia le cartelle `luma` e `3ds` nella cartella principale della scheda SD. Se richiesto, unisci le cartelle.
@@ -35,7 +35,7 @@ Un 3DS sa mostrare bene solo le lettere della propria regione. Un gioco coreano 
 I caratteri appartengono a Nintendo, quindi non sono nel download. L'app crea i file con i caratteri della tua console. Non serve un PC.
 
 1. Apri l'Homebrew Launcher e avvia **FontSwap**.
-2. Tocca **Crea i file dei caratteri** e attendi il messaggio **File dei caratteri creati**. Non spegnere la console.
+2. FontSwap crea da solo i file dei caratteri. Attendi il messaggio **File dei caratteri creati**. Non spegnere la console. Se nella console manca un carattere, l'app chiede se installarlo: tocca **Installa**.
 3. Se appare il pulsante **Crea i file di regione**, tocca anche quello. I giochi di altre regioni hanno bisogno di questi piccoli file per avviarsi correttamente.
 4. Quando lo schermo superiore mostra **Tutto pronto. Non serve altro.**, premi START per uscire.
 
@@ -64,7 +64,7 @@ Apri FontSwap e tocca Crea i file di regione. Se si blocca ancora, imposta Plugi
 Aggiorna Luma3DS all'ultima versione.
 
 **La creazione dei file dei caratteri non riesce**  
-Controlla che sulla scheda SD ci sia abbastanza spazio libero e che non sia protetta da scrittura, poi riprova.
+Controlla che sulla scheda SD ci sia abbastanza spazio libero e che non sia protetta da scrittura, poi riprova. Se nella console manca un carattere necessario, l'app chiede prima conferma e poi installa quello originale dal server di aggiornamento di Nintendo (serve il Wi-Fi). È l'unico caso in cui scrive nella memoria della console, e un carattere già presente non viene mai sostituito.
 
 **Alcuni menu mostrano lettere sbagliate**  
 Riavvia la console: viene ricaricato il carattere originale.
@@ -79,6 +79,6 @@ Per le prove sono state usate solo queste console vere:
 | 3DS vecchio modello (Corea) | 11.16.0-42K | 13.5 | Creazione dei file dei caratteri con il pulsante dell'app (solo su questa console). Su questa console non sono stati provati giochi |
 | New 3DS XL (Europa) | 11.17.0-50E | 13.5 | il pulsante Crea i file dei caratteri funziona (segnalazione di un utente) |
 
-Le prime due righe sono state provate con la versione 1.0. La versione 1.1 cambia il modo in cui vengono creati i file dei caratteri e ciò che lo schermo mostra in caso di errore; è stata provata solo in un emulatore.
+Le prime due righe sono state provate con la versione 1.0. La versione 1.1 cambia il modo in cui vengono creati i file dei caratteri e ciò che lo schermo mostra in caso di errore; è stata provata solo in un emulatore. La riparazione automatica aggiunta nella versione 1.2 è stata provata solo su PC, non su una console.
 
 **Nient'altro è stato provato su una console vera.** Altre regioni, modelli e versioni sono stati provati al massimo in un emulatore o con una simulazione. Fai prima una copia di backup della scheda SD e facci sapere com'è andata aprendo una issue.

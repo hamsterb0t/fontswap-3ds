@@ -215,17 +215,31 @@ int sfont_write(const u8 *cfnt, u32 size, const char *id, char *msg, int cap) {
     return R_SUCCEEDED(rc) && same ? 0 : -1;
 }
 
+/* the font in the shared block as a file again: malloc'd CFNT with offsets */
+static u8 *shared_copy(const sfont_info *i, u32 cap) {
+    if (!i->size || i->size > SFONT_BLOCK_SIZE - 0x80) return NULL;
+    u8 *copy = malloc(i->size > cap ? i->size : cap);
+    if (!copy) return NULL;
+    memcpy(copy, (u8 *)i->addr + 0x80, i->size);
+    if (rebase(copy, i->size, i->addr + 0x80, 0)) { free(copy); return NULL; }
+    memcpy(copy, "CFNT", 4);
+    return copy;
+}
+
+u8 *sfont_load_shared(font_family f, u32 cap, u32 *size) {
+    static const u8 type[FONT_COUNT] = {[FONT_STD] = 1, [FONT_CN] = 2, [FONT_KR] = 3, [FONT_TW] = 4};
+    sfont_info i;
+    *size = 0;
+    if (sfont_info_get(&i) || i.type != type[f] || !memcmp((u8 *)i.addr + 0x40, "FSWP", 4)) return NULL; /* swapped: not the stock one */
+    u8 *b = shared_copy(&i, cap);
+    if (b) *size = i.size;
+    return b;
+}
+
 C2D_Font sfont_snapshot(void) {
     sfont_info i;
-    if (sfont_info_get(&i) || !i.size || i.size > SFONT_BLOCK_SIZE - 0x80) return NULL;
-    u8 *copy = malloc(i.size);
-    if (!copy) return NULL;
-    memcpy(copy, (u8 *)i.addr + 0x80, i.size);
-    C2D_Font f = NULL;
-    if (!rebase(copy, i.size, i.addr + 0x80, 0)) {
-        memcpy(copy, "CFNT", 4);
-        f = C2D_FontLoadFromMem(copy, i.size);
-    }
+    u8 *copy = sfont_info_get(&i) ? NULL : shared_copy(&i, 0);
+    C2D_Font f = copy ? C2D_FontLoadFromMem(copy, i.size) : NULL;
     free(copy);
     return f;
 }

@@ -21,7 +21,7 @@ Texto coreano con la fuente de una consola de EE. UU. Es un pequeño programa de
 - Lee la región de cada juego al iniciarlo y cambia la fuente compartida en la memoria
 - No hay nada que configurar para cada juego. Si quieres, hay ajustes avanzados
 - Los archivos de fuentes se crean **en tu consola**, con las fuentes que ya tiene dentro. No hace falta un PC
-- No se escribe nada en la memoria interna de la consola (NAND). Al reiniciar, todo vuelve a su estado original
+- No se escribe nada en la memoria interna de la consola (NAND). Al reiniciar, todo vuelve a su estado original. Si a la consola le falta una fuente necesaria, la aplicación pregunta primero y luego instala la original desde el servidor de actualizaciones de Nintendo (requiere Wi-Fi). Es la única vez que escribe en la memoria de la consola, y nunca sustituye una fuente que ya esté.
 - Aplicación en 12 idiomas
 
 ## Instalación en resumen
@@ -30,7 +30,7 @@ Texto coreano con la fuente de una consola de EE. UU. Es un pequeño programa de
 2. Descarga el zip desde **Releases** y copia `luma` y `3ds` en la raíz de la tarjeta SD.
 3. Enciende la consola manteniendo pulsado SELECT, activa **Enable game patching** y pulsa START.
 4. Pulsa L + Abajo en la cruceta + SELECT, pon **Plugin Loader** en **[Enabled]** y elige **Save settings**.
-5. Abre **FontSwap** desde el Homebrew Launcher, toca **Crear archivos de fuentes** y, si aparece, también **Crear archivos de región**.
+5. Abre **FontSwap** desde el Homebrew Launcher: crea los archivos de fuentes por sí solo. Después toca **Crear archivos de región**, si aparece.
 
 Si ya tienes otro `luma/plugins/default.3gx`, cámbiale antes el nombre. Solo se puede usar uno.
 
@@ -42,7 +42,7 @@ Si ya tienes otro `luma/plugins/default.3gx`, cámbiale antes el nombre. Solo se
 | 3DS antigua (Corea) | 11.16.0-42K | 13.5 | el botón **Crear archivos de fuentes**. Los archivos eran idénticos a los creados en un PC. No se probaron juegos en esta consola |
 | New 3DS XL (Europa) | 11.17.0-50E | 13.5 | el botón **Crear archivos de fuentes** funciona (aviso de un usuario) |
 
-Las dos primeras filas se probaron con la versión 1.0. La versión 1.1 cambia cómo se crean los archivos de fuentes y lo que muestra la pantalla cuando falla; solo se ha probado en un emulador.
+Las dos primeras filas se probaron con la versión 1.0. La versión 1.1 cambia cómo se crean los archivos de fuentes y lo que muestra la pantalla cuando falla; solo se ha probado en un emulador. La reparación automática añadida en la versión 1.2 solo se ha probado en un PC, no en una consola.
 
 Los textos de la aplicación se revisaron después de estas pruebas. Los textos nuevos solo se han comprobado en un emulador.
 

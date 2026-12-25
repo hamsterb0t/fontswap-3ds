@@ -108,7 +108,7 @@ Sommige spellen vragen het systeem bij het starten naar de regio en stoppen als 
 
 ## 9. Waarom de lettertypen op je systeem worden gemaakt
 
-De lettertypen zijn van Nintendo, dus in de download zitten er geen. Maar een systeem heeft in zijn NAND ook lettertypen van andere regio's, als gewone systeemgegevens die een app mag openen. Een lettertype dat er niet is, wordt overgeslagen. **Lettertypebestanden maken** pakt ze uit, maakt de speciale lettertypen en slaat alles op de SD-kaart op. Elk bestand krijgt zijn naam pas als het compleet is, dus een half geschreven bestand wordt nooit gebruikt.
+De lettertypen zijn van Nintendo, dus in de download zitten er geen. Maar een systeem heeft in zijn NAND ook lettertypen van andere regio's, als gewone systeemgegevens die een app mag openen. Een lettertype dat er niet is, wordt overgeslagen. **Lettertypebestanden maken** pakt ze uit, maakt de speciale lettertypen en slaat alles op de SD-kaart op. Elk bestand krijgt zijn naam pas als het compleet is, dus een half geschreven bestand wordt nooit gebruikt. Ontbreekt er een lettertype dat de app nodig heeft, dan vraagt de app het eerst en installeert daarna het originele van Nintendo's updateserver (wifi nodig). Alleen dan schrijft de app in het systeemgeheugen, en een lettertype dat er al is, wordt nooit vervangen.
 
 Dezelfde programmacode bestaat ook voor de pc (`tools/inplace.py`). De tests vergelijken beide, en op een Koreaans systeem waren de bestanden byte voor byte gelijk.
 

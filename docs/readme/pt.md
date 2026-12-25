@@ -21,7 +21,7 @@ Texto coreano com o tipo de letra de uma consola dos EUA. É um pequeno programa
 - Lê a região de cada jogo quando ele arranca e troca o tipo de letra partilhado na memória
 - Nada para configurar em cada jogo. Se quiseres, há definições avançadas
 - Os ficheiros de tipo de letra são criados **na tua consola**, com os tipos de letra que já lá estão. Não é preciso um PC
-- Nada é escrito na memória interna (NAND). Ao reiniciar, tudo volta ao normal
+- Nada é escrito na memória interna (NAND). Ao reiniciar, tudo volta ao normal. Se faltar na consola um tipo de letra necessário, a aplicação pergunta primeiro e depois instala o original a partir do servidor de atualizações da Nintendo (requer Wi-Fi). É a única vez que escreve na memória da consola, e um tipo de letra já existente nunca é substituído.
 - Aplicação em 12 línguas
 
 ## Instalação em resumo
@@ -30,7 +30,7 @@ Texto coreano com o tipo de letra de uma consola dos EUA. É um pequeno programa
 2. Transfere o zip em **Releases** e copia `luma` e `3ds` para a raiz do cartão SD.
 3. Liga a consola mantendo SELECT premido, ativa **Enable game patching** e prime START.
 4. Prime L + Baixo no botão direcional + SELECT, põe **Plugin Loader** em **[Enabled]** e escolhe **Save settings**.
-5. Abre o **FontSwap** no Homebrew Launcher, toca em **Criar ficheiros de tipo de letra** e, se aparecer, também em **Criar ficheiros de região**.
+5. Abre o **FontSwap** no Homebrew Launcher: cria sozinho os ficheiros de tipo de letra. Depois toca em **Criar ficheiros de região**, se aparecer.
 
 Se já tiveres outro `luma/plugins/default.3gx`, muda-lhe primeiro o nome. Só se pode usar um.
 
@@ -42,7 +42,7 @@ Se já tiveres outro `luma/plugins/default.3gx`, muda-lhe primeiro o nome. Só s
 | 3DS de modelo antigo (Coreia) | 11.16.0-42K | 13.5 | o botão **Criar ficheiros de tipo de letra**. Os ficheiros eram iguais aos criados num PC. Não foram testados jogos nesta consola |
 | New 3DS XL (Europa) | 11.17.0-50E | 13.5 | o botão **Criar ficheiros de tipo de letra** funciona (relato de um utilizador) |
 
-As duas primeiras linhas foram testadas com a versão 1.0. A versão 1.1 mudou a forma como os ficheiros de tipo de letra são criados e o que o ecrã mostra quando algo falha; isto só foi experimentado num emulador.
+As duas primeiras linhas foram testadas com a versão 1.0. A versão 1.1 mudou a forma como os ficheiros de tipo de letra são criados e o que o ecrã mostra quando algo falha; isto só foi experimentado num emulador. A reparação automática adicionada na versão 1.2 só foi testada num PC, não numa consola.
 
 Os textos da aplicação foram revistos depois destes testes. Os novos textos só foram verificados num emulador.
 

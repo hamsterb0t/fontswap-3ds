@@ -16,7 +16,7 @@ Une 3DS n'affiche correctement que les caractères de sa propre région. Par exe
 
 ## 2. Copier les fichiers
 
-1. Téléchargez `fontswap-3ds-v1.1.zip` depuis la page Releases et décompressez-le.
+1. Téléchargez `fontswap-3ds-v1.2.zip` depuis la page Releases et décompressez-le.
 2. Éteignez la console et insérez la carte SD dans votre PC.
 3. Si `luma/plugins/default.3gx` existe déjà sur la carte SD, renommez-le d'abord. Un seul plugin de ce type peut être utilisé à la fois.
 4. Copiez les dossiers `luma` et `3ds` du zip à la racine de la carte SD. Si on vous le demande, fusionnez les dossiers.
@@ -35,7 +35,7 @@ Une 3DS n'affiche correctement que les caractères de sa propre région. Par exe
 Les polices appartiennent à Nintendo : elles ne sont donc pas incluses dans le téléchargement. L'application crée les fichiers à partir des polices de votre console. Aucun PC n'est nécessaire.
 
 1. Ouvrez le Homebrew Launcher et lancez **FontSwap**.
-2. Touchez **Créer les fichiers de police** et attendez le message **Fichiers de police créés**. N'éteignez pas la console.
+2. FontSwap crée lui-même les fichiers de police. Attendez le message **Fichiers de police créés**. N'éteignez pas la console. S'il manque une police sur la console, l'application propose de l'installer : touchez **Installer**.
 3. Si le bouton **Créer les fichiers de région** est affiché, touchez-le aussi. Les jeux d'autres régions ont besoin de ces petits fichiers pour démarrer correctement.
 4. Quand l'écran du haut affiche **Tout est prêt. Rien d'autre à régler.**, appuyez sur START pour quitter.
 
@@ -64,7 +64,7 @@ Ouvrez FontSwap et touchez Créer les fichiers de région. Si le jeu se bloque e
 Mettez Luma3DS à jour vers la dernière version.
 
 **La création des fichiers de police échoue**  
-Vérifiez que la carte SD dispose d'assez d'espace libre et n'est pas protégée en écriture, puis réessayez.
+Vérifiez que la carte SD dispose d'assez d'espace libre et n'est pas protégée en écriture, puis réessayez. Si une police nécessaire manque sur la console, l'application demande d'abord votre accord, puis installe celle d'origine depuis le serveur de mise à jour de Nintendo (Wi-Fi requis). C'est le seul cas où elle écrit dans la mémoire de la console, et une police déjà présente n'est jamais remplacée.
 
 **Certains menus affichent de mauvais caractères**  
 Redémarrez la console. La police d'origine est alors rechargée.
@@ -79,6 +79,6 @@ Les essais sur de vraies consoles ont été faits uniquement avec :
 | Ancienne 3DS (Corée) | 11.16.0-42K | 13.5 | Création des fichiers de police avec le bouton de l'application (sur cette console seulement). Aucun jeu n'y a été essayé |
 | New 3DS XL (Europe) | 11.17.0-50E | 13.5 | le bouton Créer les fichiers de police fonctionne (retour d'un utilisateur) |
 
-Les essais des deux premières lignes ont été faits avec la version 1.0. La version 1.1 modifie la création des fichiers de police et ce que l'écran affiche en cas d'échec ; cela n'a été essayé que dans un émulateur.
+Les essais des deux premières lignes ont été faits avec la version 1.0. La version 1.1 modifie la création des fichiers de police et ce que l'écran affiche en cas d'échec ; cela n'a été essayé que dans un émulateur. La réparation automatique ajoutée dans la version 1.2 n'a été testée que sur PC, pas sur une console.
 
 **Rien d'autre n'a été testé sur une vraie console.** Les autres régions, modèles et versions ont au mieux été essayés dans un émulateur ou par simulation. Faites d'abord une sauvegarde de la carte SD, et ouvrez une issue pour nous dire comment cela s'est passé.

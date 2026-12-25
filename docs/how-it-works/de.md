@@ -108,7 +108,7 @@ Manche Spiele fragen das System beim Start nach seiner Region und bleiben stehen
 
 ## 9. Warum die Schriften auf deinem System erstellt werden
 
-Die Schriften gehören Nintendo, deshalb enthält der Download keine. Ein System hat aber auch Schriften anderer Regionen in seinem NAND, und zwar als gewöhnliche Systemdaten, die eine App öffnen darf. Eine Schrift, die nicht vorhanden ist, wird ausgelassen. **Schriftdateien erstellen** entpackt sie, erstellt die besonderen Schriften und speichert alles auf der SD Card. Jede Datei bekommt ihren Namen erst, wenn sie vollständig ist. Eine halb geschriebene Datei wird also nie benutzt.
+Die Schriften gehören Nintendo, deshalb enthält der Download keine. Ein System hat aber auch Schriften anderer Regionen in seinem NAND, und zwar als gewöhnliche Systemdaten, die eine App öffnen darf. Eine Schrift, die nicht vorhanden ist, wird ausgelassen. **Schriftdateien erstellen** entpackt sie, erstellt die besonderen Schriften und speichert alles auf der SD Card. Jede Datei bekommt ihren Namen erst, wenn sie vollständig ist. Eine halb geschriebene Datei wird also nie benutzt. Fehlt auf dem System eine Schrift, die die App braucht, fragt sie zuerst und installiert dann das Original von Nintendos Update-Server (WLAN nötig). Nur dann schreibt sie in den Systemspeicher, und eine vorhandene Schrift wird nie ersetzt.
 
 Denselben Programmcode gibt es auch für den PC (`tools/inplace.py`). Die Tests vergleichen beide, und auf einem koreanischen System waren die Dateien Byte für Byte gleich.
 

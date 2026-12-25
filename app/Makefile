@@ -76,6 +76,13 @@ LIBDIRS	:= $(CTRULIB)
 ifneq ($(BUILD),$(notdir $(CURDIR)))
 #---------------------------------------------------------------------------------
 
+# the app puts a missing luma/plugins/default.3gx back when the plugin was built and packed before the app (plugin/Makefile)
+ifneq ($(wildcard ../plugin/fontswap.3gx),)
+$(shell mkdir -p $(DATA) && cp -p ../plugin/fontswap.3gx $(DATA)/fontswap_3gx.bin)
+else
+$(shell rm -f $(DATA)/fontswap_3gx.bin)
+endif
+
 export OUTPUT	:=	$(CURDIR)/$(TARGET)
 export TOPDIR	:=	$(CURDIR)
 

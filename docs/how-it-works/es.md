@@ -108,7 +108,7 @@ Algunos juegos preguntan a la consola su región al empezar y se detienen si no 
 
 ## 9. Por qué las fuentes se crean en tu consola
 
-Las fuentes pertenecen a Nintendo, así que la descarga no contiene ninguna. Pero una consola guarda también en su NAND fuentes de otras regiones, como datos normales del sistema que una aplicación puede abrir. Si una fuente no está, se omite. **Crear archivos de fuentes** las descomprime, crea las fuentes especiales y lo guarda todo en la tarjeta SD. Cada archivo recibe su nombre solo cuando está completo, así que nunca se usa un archivo escrito a medias.
+Las fuentes pertenecen a Nintendo, así que la descarga no contiene ninguna. Pero una consola guarda también en su NAND fuentes de otras regiones, como datos normales del sistema que una aplicación puede abrir. Si una fuente no está, se omite. **Crear archivos de fuentes** las descomprime, crea las fuentes especiales y lo guarda todo en la tarjeta SD. Cada archivo recibe su nombre solo cuando está completo, así que nunca se usa un archivo escrito a medias. Si a la consola le falta una fuente necesaria, la aplicación pregunta primero y luego instala la original desde el servidor de actualizaciones de Nintendo (requiere Wi-Fi). Es la única vez que escribe en la memoria de la consola, y nunca sustituye una fuente que ya esté.
 
 El mismo código existe para PC (`tools/inplace.py`). Las pruebas comparan los dos, y en una consola coreana los archivos fueron iguales, byte por byte.
 
