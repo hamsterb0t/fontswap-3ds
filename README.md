@@ -21,7 +21,7 @@ Korean text with the font of an American console. This is a small test program i
 - Reads the region of a game when it starts and swaps the shared font in memory
 - Nothing to set up for each game. Advanced settings are there if you want them
 - The font files are made **on your console**, from the fonts already inside it. No PC needed
-- Nothing is written to the NAND. After a restart everything is as before. If a font the app needs is missing from the console, the app asks first and then installs Nintendo's original one from its update server (Wi-Fi needed). This is the only time it writes to the console's memory, and a font that is there is never replaced.
+- Nothing is written to the NAND. After a restart everything is as before. If a font the app needs is missing from the console, the app asks first and then installs Nintendo's original one from its update server (Wi-Fi needed). This is the only time it writes to the console's memory. A font that is there is only replaced if you choose it: when the Korean font on the console is not the original (for example a combined Korean and Japanese font), the app asks whether to **restore the original font** or **keep the current font** and make the files from that. After restoring, restart the console.
 - App in 12 languages
 
 ## Install in short

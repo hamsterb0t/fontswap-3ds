@@ -30,6 +30,7 @@ typedef enum {
     /* and why they could not be */ S_FFAIL, S_FE_ABSENT, S_FE_READ, S_FE_WRITE, S_FE_FULL, S_FE_MAKE, S_FE_SPACE /* %lu %lu */,
     /* self-repair (fontfix.c) */ S_ASK1, S_ASK2, S_ASK3, S_GET, S_CANCEL, S_DLING,
     S_ENET /* %08lX */, S_EINST /* %08lX */, S_ENAND, S_LOFF, S_FIX, S_FIXED,
+    /* the Korean font was replaced: restore or keep */ S_RQ1, S_RQ2, S_RQ3, S_RGET, S_RKEEP, S_RFAIL, S_RDONE, S_RQ4, S_ELOW, S_LOST1, S_LOST2,
     S_N
 } UiStr;
 extern const char *const UI_TEXT[UL_N][S_N];

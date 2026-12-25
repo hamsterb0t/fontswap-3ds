@@ -21,7 +21,7 @@ Du texte coréen avec la police d'une console américaine. Il s'agit d'un petit 
 - Lit la région du jeu à son lancement et remplace la police partagée en mémoire
 - Rien à régler pour chaque jeu. Des réglages avancés sont disponibles si vous le souhaitez
 - Les fichiers de police sont créés **sur votre console**, à partir des polices qu'elle contient déjà. Aucun PC n'est nécessaire
-- Rien n'est écrit dans la mémoire interne de la console (NAND). Un redémarrage remet tout en place. Si une police nécessaire manque sur la console, l'application demande d'abord votre accord, puis installe celle d'origine depuis le serveur de mise à jour de Nintendo (Wi-Fi requis). C'est le seul cas où elle écrit dans la mémoire de la console, et une police déjà présente n'est jamais remplacée.
+- Rien n'est écrit dans la mémoire interne de la console (NAND). Un redémarrage remet tout en place. Si une police nécessaire manque sur la console, l'application demande d'abord votre accord, puis installe celle d'origine depuis le serveur de mise à jour de Nintendo (Wi-Fi requis). C'est le seul cas où elle écrit dans la mémoire de la console. Une police déjà présente n'est remplacée que si vous le choisissez : quand la police coréenne de la console n'est pas celle d'origine (par exemple une police coréenne et japonaise combinée), l'application propose de **restaurer la police d'origine** ou de **garder la police actuelle** pour créer les fichiers. Après la restauration, redémarrez la console.
 - Application en 12 langues
 
 ## Installation en bref

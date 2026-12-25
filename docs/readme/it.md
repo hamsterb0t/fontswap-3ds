@@ -21,7 +21,7 @@ Testo coreano con il carattere di una console americana. È un piccolo programma
 - Legge la regione di un gioco all'avvio e sostituisce il carattere condiviso in memoria
 - Niente da impostare per ogni gioco. Se vuoi, ci sono le impostazioni avanzate
 - I file dei caratteri vengono creati **sulla tua console**, a partire dai caratteri già presenti al suo interno. Non serve un PC
-- Non scrive nulla nella memoria interna della console (NAND). Un riavvio riporta tutto com'era. Se nella console manca un carattere necessario, l'app chiede prima conferma e poi installa quello originale dal server di aggiornamento di Nintendo (serve il Wi-Fi). È l'unico caso in cui scrive nella memoria della console, e un carattere già presente non viene mai sostituito.
+- Non scrive nulla nella memoria interna della console (NAND). Un riavvio riporta tutto com'era. Se nella console manca un carattere necessario, l'app chiede prima conferma e poi installa quello originale dal server di aggiornamento di Nintendo (serve il Wi-Fi). È l'unico caso in cui scrive nella memoria della console. Un carattere già presente viene sostituito solo se lo scegli tu: se il carattere coreano della console non è quello originale (per esempio un carattere coreano e giapponese combinato), l'app chiede se vuoi che **ripristini il carattere originale** o **mantenga il carattere attuale** e crei i file con quello. Dopo il ripristino riavvia la console.
 - App in 12 lingue
 
 ## Installazione in breve

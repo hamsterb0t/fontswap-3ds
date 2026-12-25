@@ -21,7 +21,7 @@ Koreaanse tekst met het lettertype van een Amerikaans systeem. Dit is een klein 
 - Leest de regio van een spel bij het starten en verwisselt het gedeelde lettertype in het geheugen
 - Per spel hoef je niets in te stellen. Wil je dat wel, dan zijn er geavanceerde instellingen
 - De lettertypebestanden worden **op je eigen systeem** gemaakt met de lettertypen die er al in zitten. Je hebt geen pc nodig
-- Er wordt niets in het systeemgeheugen (NAND) geschreven. Na een herstart is alles weer zoals het was. Ontbreekt er een lettertype dat de app nodig heeft, dan vraagt de app het eerst en installeert daarna het originele van Nintendo's updateserver (wifi nodig). Alleen dan schrijft de app in het systeemgeheugen, en een lettertype dat er al is, wordt nooit vervangen.
+- Er wordt niets in het systeemgeheugen (NAND) geschreven. Na een herstart is alles weer zoals het was. Ontbreekt er een lettertype dat de app nodig heeft, dan vraagt de app het eerst en installeert daarna het originele van Nintendo's updateserver (wifi nodig). Alleen dan schrijft de app in het systeemgeheugen. Een lettertype dat er al is, wordt alleen vervangen als je dat kiest: is het Koreaanse lettertype van het systeem niet het origineel (bijvoorbeeld een gecombineerd Koreaans en Japans lettertype), dan vraagt de app of je het **originele lettertype wilt herstellen** of het **huidige lettertype wilt behouden** en daarmee de bestanden wilt maken. Start het systeem na het herstellen opnieuw op.
 - App in 12 talen
 
 ## Installatie in het kort

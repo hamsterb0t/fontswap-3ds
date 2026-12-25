@@ -76,14 +76,20 @@ def cmap_sections(cmap: dict[int, int], at: int) -> bytes:
     return bytes(out)
 
 
+def rare_hangul(c: int) -> bool:
+    """한글 음절이지만 KS X 1001 의 2,350자가 아님"""
+    try:
+        return 0xAC00 <= c <= 0xD7A3 and len(chr(c).encode("euc_kr")) != 2
+    except UnicodeEncodeError:
+        return True
+
+
 def build(std: bytes, kr: bytes, dual: bool) -> tuple[bytes, dict]:
     f, k = cfnt.Font.from_bytes(std), cfnt.Font.from_bytes(kr)
     sw, sh, ncol, nrow = f.layout
     tglp, _cw, _cm = struct.unpack_from("<3I", std, 0x24)
     if tglp != 0x3C or struct.unpack_from("<I", std, 0x50)[0] != 0x80 or any(std[EXT:0x80]):
         raise SystemExit("std 글꼴의 머리글 배치가 예상과 다름")
-    if (f.linefeed, f.height, f.width, f.ascent) != (k.linefeed, k.height, k.width, k.ascent):
-        raise SystemExit("두 글꼴의 줄 높이가 달라 머리글을 같이 쓸 수 없음")
     cmap, widths = read_maps(std)
     nsheets, per, ssize = struct.unpack_from("<H", std, 0x44)[0], ncol * nrow, sw * sh // 2
     cells = nsheets * per
@@ -103,6 +109,12 @@ def build(std: bytes, kr: bytes, dual: bool) -> tuple[bytes, dict]:
     spare = [i for i in range(cells) if i not in used]
     # 덜 쓰는 한자부터: JIS 2수준 밖 -> 2수준 -> 1수준. 같은 칸을 두 글자가 쓰면 건드리지 않는다
     rare = sorted((c for c in han if len(used[cmap[c]]) == 1), key=lambda c: (c in lv1, cmap[c]))
+    # 한글 글꼴이 순정보다 많은 글자를 가졌을 때(11,172자 전부, 한자): 1수준 한자를 빼기 전에 그 글꼴의 드문 글자를 뺀다
+    room = len(spare) + sum(c not in lv1 for c in rare)
+    for kind in (lambda c: fontbuild.category(c) == "han", rare_hangul):
+        for c in sorted(filter(kind, need), reverse=True)[:max(0, len(need) - room)]:
+            need.remove(c)
+            del placed[c]
     drop = rare[:max(0, len(need) - len(spare))]
     if len(spare) + len(drop) < len(need):
         raise SystemExit("한자 칸이 모자람")

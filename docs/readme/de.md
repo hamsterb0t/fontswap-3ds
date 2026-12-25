@@ -21,7 +21,7 @@ Koreanischer Text mit der Schrift eines US-Systems. Das ist ein kleines Testprog
 - Liest beim Start eines Spiels dessen Region und tauscht die gemeinsame Schrift im Arbeitsspeicher aus
 - Für einzelne Spiele ist nichts einzustellen. Wer möchte, findet erweiterte Einstellungen
 - Die Schriftdateien werden **auf deinem System** aus den Schriften erstellt, die schon darin sind. Ein PC ist nicht nötig
-- In den Systemspeicher (NAND) wird nichts geschrieben. Ein Neustart stellt alles wieder her. Fehlt auf dem System eine Schrift, die die App braucht, fragt sie zuerst und installiert dann das Original von Nintendos Update-Server (WLAN nötig). Nur dann schreibt sie in den Systemspeicher, und eine vorhandene Schrift wird nie ersetzt.
+- In den Systemspeicher (NAND) wird nichts geschrieben. Ein Neustart stellt alles wieder her. Fehlt auf dem System eine Schrift, die die App braucht, fragt sie zuerst und installiert dann das Original von Nintendos Update-Server (WLAN nötig). Nur dann schreibt sie in den Systemspeicher. Eine vorhandene Schrift wird nur ersetzt, wenn du es auswählst: Ist die koreanische Schrift des Systems nicht das Original (zum Beispiel eine kombinierte koreanisch-japanische Schrift), fragt die App, ob du die **Originalschrift wiederherstellen** oder die **jetzige Schrift behalten** und die Dateien daraus erstellen willst. Starte das System nach dem Wiederherstellen neu.
 - App in 12 Sprachen
 
 ## Installation in Kürze

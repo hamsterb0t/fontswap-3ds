@@ -21,7 +21,7 @@ Texto coreano con la fuente de una consola de EE. UU. Es un pequeño programa de
 - Lee la región de cada juego al iniciarlo y cambia la fuente compartida en la memoria
 - No hay nada que configurar para cada juego. Si quieres, hay ajustes avanzados
 - Los archivos de fuentes se crean **en tu consola**, con las fuentes que ya tiene dentro. No hace falta un PC
-- No se escribe nada en la memoria interna de la consola (NAND). Al reiniciar, todo vuelve a su estado original. Si a la consola le falta una fuente necesaria, la aplicación pregunta primero y luego instala la original desde el servidor de actualizaciones de Nintendo (requiere Wi-Fi). Es la única vez que escribe en la memoria de la consola, y nunca sustituye una fuente que ya esté.
+- No se escribe nada en la memoria interna de la consola (NAND). Al reiniciar, todo vuelve a su estado original. Si a la consola le falta una fuente necesaria, la aplicación pregunta primero y luego instala la original desde el servidor de actualizaciones de Nintendo (requiere Wi-Fi). Es la única vez que escribe en la memoria de la consola. Una fuente que ya esté solo se sustituye si tú lo eliges: si la fuente coreana de la consola no es la original (por ejemplo, una fuente coreana y japonesa combinada), la aplicación pregunta si quieres **restaurar la fuente original** o **mantener la fuente actual** y crear los archivos con ella. Después de restaurarla, reinicia la consola.
 - Aplicación en 12 idiomas
 
 ## Instalación en resumen

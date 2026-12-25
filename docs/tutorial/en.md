@@ -16,7 +16,7 @@ A 3DS only has complete fonts for the letters of its own region. For example, a 
 
 ## 2. Copy the files
 
-1. Download `fontswap-3ds-v1.2.zip` from the Releases page and unzip it.
+1. Download `fontswap-3ds-v1.3.zip` from the Releases page and unzip it.
 2. Turn the console off and put the SD Card into your PC.
 3. If the file `luma/plugins/default.3gx` already exists on the SD Card, rename it first. Only one plugin of this kind can be used at a time.
 4. Copy the folders `luma` and `3ds` from the zip to the root of the SD Card. If you are asked, merge the folders.
@@ -64,7 +64,7 @@ Open FontSwap and touch Make region files. If the game still freezes, set Plugin
 Update Luma3DS to the newest version.
 
 **Making the font files fails**  
-Check that the SD Card has enough free space and is not write-protected, then try again. If a font the app needs is missing from the console, the app asks first and then installs Nintendo's original one from its update server (Wi-Fi needed). This is the only time it writes to the console's memory, and a font that is there is never replaced.
+Check that the SD Card has enough free space and is not write-protected, then try again. If a font the app needs is missing from the console, the app asks first and then installs Nintendo's original one from its update server (Wi-Fi needed). This is the only time it writes to the console's memory. A font that is there is only replaced if you choose it: when the Korean font on the console is not the original (for example a combined Korean and Japanese font), the app asks whether to **restore the original font** or **keep the current font** and make the files from that. After restoring, restart the console.
 
 **Some menus show the wrong letters**  
 Restart the console. This loads the original font again.

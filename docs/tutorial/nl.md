@@ -16,7 +16,7 @@ Een 3DS kent alleen de letters van zijn eigen regio goed. Een Koreaans spel op e
 
 ## 2. Kopieer de bestanden
 
-1. Download `fontswap-3ds-v1.2.zip` van de pagina Releases en pak het uit.
+1. Download `fontswap-3ds-v1.3.zip` van de pagina Releases en pak het uit.
 2. Zet het systeem uit en plaats de SD-kaart in je pc.
 3. Staat `luma/plugins/default.3gx` al op de SD-kaart, hernoem dat bestand dan eerst. Er kan maar één zo'n plugin tegelijk worden gebruikt.
 4. Kopieer de mappen `luma` en `3ds` uit de zip naar de hoofdmap van de SD-kaart. Voeg de mappen samen als daarom wordt gevraagd.
@@ -64,7 +64,7 @@ Open FontSwap en tik op Regiobestanden maken. Loopt het nog steeds vast, zet Plu
 Werk Luma3DS bij naar de nieuwste versie.
 
 **Het maken van de lettertypebestanden mislukt**  
-Controleer of de SD-kaart genoeg ruimte heeft en niet tegen schrijven is beveiligd, en probeer het opnieuw. Ontbreekt er een lettertype dat de app nodig heeft, dan vraagt de app het eerst en installeert daarna het originele van Nintendo's updateserver (wifi nodig). Alleen dan schrijft de app in het systeemgeheugen, en een lettertype dat er al is, wordt nooit vervangen.
+Controleer of de SD-kaart genoeg ruimte heeft en niet tegen schrijven is beveiligd, en probeer het opnieuw. Ontbreekt er een lettertype dat de app nodig heeft, dan vraagt de app het eerst en installeert daarna het originele van Nintendo's updateserver (wifi nodig). Alleen dan schrijft de app in het systeemgeheugen. Een lettertype dat er al is, wordt alleen vervangen als je dat kiest: is het Koreaanse lettertype van het systeem niet het origineel (bijvoorbeeld een gecombineerd Koreaans en Japans lettertype), dan vraagt de app of je het **originele lettertype wilt herstellen** of het **huidige lettertype wilt behouden** en daarmee de bestanden wilt maken. Start het systeem na het herstellen opnieuw op.
 
 **Sommige menu's tonen verkeerde letters**  
 Start het systeem opnieuw. Het originele lettertype wordt weer geladen.

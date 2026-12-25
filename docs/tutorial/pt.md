@@ -16,7 +16,7 @@ Uma 3DS só conhece bem as letras da sua região. Um jogo coreano numa consola a
 
 ## 2. Copia os ficheiros
 
-1. Transfere `fontswap-3ds-v1.2.zip` da página Releases e extrai os ficheiros.
+1. Transfere `fontswap-3ds-v1.3.zip` da página Releases e extrai os ficheiros.
 2. Desliga a consola e põe o cartão SD no PC.
 3. Se já existir `luma/plugins/default.3gx` no cartão SD, muda-lhe primeiro o nome. Só se pode usar um plugin deste tipo de cada vez.
 4. Copia as pastas `luma` e `3ds` do zip para a raiz do cartão SD. Se te for perguntado, junta as pastas.
@@ -64,7 +64,7 @@ Abre o FontSwap e toca em Criar ficheiros de região. Se continuar a bloquear, p
 Atualiza o Luma3DS para a versão mais recente.
 
 **Não é possível criar os ficheiros de tipo de letra**  
-Verifica se o cartão SD tem espaço livre suficiente e não está protegido contra escrita, e tenta outra vez. Se faltar na consola um tipo de letra necessário, a aplicação pergunta primeiro e depois instala o original a partir do servidor de atualizações da Nintendo (requer Wi-Fi). É a única vez que escreve na memória da consola, e um tipo de letra já existente nunca é substituído.
+Verifica se o cartão SD tem espaço livre suficiente e não está protegido contra escrita, e tenta outra vez. Se faltar na consola um tipo de letra necessário, a aplicação pergunta primeiro e depois instala o original a partir do servidor de atualizações da Nintendo (requer Wi-Fi). É a única vez que escreve na memória da consola. Um tipo de letra já existente só é substituído se o escolheres: se o tipo de letra coreano da consola não for o original (por exemplo, um tipo de letra coreano e japonês combinado), a aplicação pergunta se queres **restaurar o tipo de letra original** ou **manter o tipo de letra atual** e criar os ficheiros com ele. Depois de restaurar, reinicia a consola.
 
 **Alguns menus mostram letras erradas**  
 Reinicia a consola. O tipo de letra original é carregado de novo.

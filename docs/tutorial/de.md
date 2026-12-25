@@ -16,7 +16,7 @@ Ein 3DS kennt nur die Schriftzeichen seiner eigenen Region richtig. Ein koreanis
 
 ## 2. Dateien kopieren
 
-1. Lade `fontswap-3ds-v1.2.zip` von der Releases-Seite herunter und entpacke es.
+1. Lade `fontswap-3ds-v1.3.zip` von der Releases-Seite herunter und entpacke es.
 2. Schalte das System aus und stecke die SD Card in den PC.
 3. Falls es `luma/plugins/default.3gx` auf der SD Card schon gibt, benenne die Datei zuerst um. Es kann immer nur ein solches Plugin benutzt werden.
 4. Kopiere die Ordner `luma` und `3ds` aus der Zip-Datei in das Hauptverzeichnis der SD Card. Wenn du gefragt wirst, führe die Ordner zusammen.
@@ -64,7 +64,7 @@ Prüfe, ob Plugin Loader auf [Enabled] steht und FontSwap „Alles bereit. Mehr 
 Aktualisiere Luma3DS auf die neueste Version.
 
 **Die Schriftdateien lassen sich nicht erstellen**  
-Prüfe, ob auf der SD Card genug Platz frei ist und ob sie nicht schreibgeschützt ist, und versuche es dann noch einmal. Fehlt auf dem System eine Schrift, die die App braucht, fragt sie zuerst und installiert dann das Original von Nintendos Update-Server (WLAN nötig). Nur dann schreibt sie in den Systemspeicher, und eine vorhandene Schrift wird nie ersetzt.
+Prüfe, ob auf der SD Card genug Platz frei ist und ob sie nicht schreibgeschützt ist, und versuche es dann noch einmal. Fehlt auf dem System eine Schrift, die die App braucht, fragt sie zuerst und installiert dann das Original von Nintendos Update-Server (WLAN nötig). Nur dann schreibt sie in den Systemspeicher. Eine vorhandene Schrift wird nur ersetzt, wenn du es auswählst: Ist die koreanische Schrift des Systems nicht das Original (zum Beispiel eine kombinierte koreanisch-japanische Schrift), fragt die App, ob du die **Originalschrift wiederherstellen** oder die **jetzige Schrift behalten** und die Dateien daraus erstellen willst. Starte das System nach dem Wiederherstellen neu.
 
 **Manche Menüs zeigen falsche Zeichen**  
 Starte das System neu. Die Originalschrift wird wieder geladen.

@@ -21,7 +21,7 @@ Texto coreano com o tipo de letra de uma consola dos EUA. É um pequeno programa
 - Lê a região de cada jogo quando ele arranca e troca o tipo de letra partilhado na memória
 - Nada para configurar em cada jogo. Se quiseres, há definições avançadas
 - Os ficheiros de tipo de letra são criados **na tua consola**, com os tipos de letra que já lá estão. Não é preciso um PC
-- Nada é escrito na memória interna (NAND). Ao reiniciar, tudo volta ao normal. Se faltar na consola um tipo de letra necessário, a aplicação pergunta primeiro e depois instala o original a partir do servidor de atualizações da Nintendo (requer Wi-Fi). É a única vez que escreve na memória da consola, e um tipo de letra já existente nunca é substituído.
+- Nada é escrito na memória interna (NAND). Ao reiniciar, tudo volta ao normal. Se faltar na consola um tipo de letra necessário, a aplicação pergunta primeiro e depois instala o original a partir do servidor de atualizações da Nintendo (requer Wi-Fi). É a única vez que escreve na memória da consola. Um tipo de letra já existente só é substituído se o escolheres: se o tipo de letra coreano da consola não for o original (por exemplo, um tipo de letra coreano e japonês combinado), a aplicação pergunta se queres **restaurar o tipo de letra original** ou **manter o tipo de letra atual** e criar os ficheiros com ele. Depois de restaurar, reinicia a consola.
 - Aplicação em 12 línguas
 
 ## Instalação em resumo

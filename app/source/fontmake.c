@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "jis1.h"
+#include "ks1001.h"
 
 #define NONE 0xFFFF
 #define EXT 0x5C
@@ -11,7 +12,9 @@
 typedef struct {
     const uint8_t *d;
     size_t n;
-    unsigned cw, ch, base, sw, sh, ncol, nrow, nsheets, per;
+    unsigned cw, ch, base, sw, sh, ncol, nrow, nsheets, per, fmt;
+    int damaged;                                                /* tables cut off: the letters read so far are used */
+    unsigned num, den;                                          /* size of its letters against the cells they go to, 0 = the same */
     uint32_t ssize, sheets;
     uint8_t defw[3];
     uint16_t cmap[0x10000];
@@ -24,6 +27,10 @@ static uint32_t r32(const uint8_t *p) { return p[0] | p[1] << 8 | p[2] << 16 | (
 static void w16(uint8_t *p, unsigned v) { p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); }
 static void w32(uint8_t *p, uint32_t v) { w16(p, v & 0xFFFF); w16(p + 2, v >> 16); }
 
+/* bits per pixel of the picture formats: RGBA8 RGB8 RGBA5551 RGB565 RGBA4 LA8 HILO8 L8 A8 LA4 L4 A4. Stock fonts have A4 (11);
+ * the font of a console may have been replaced by one in another format. */
+static const uint8_t BPP[12] = {32, 24, 16, 16, 16, 16, 16, 8, 8, 8, 4, 4};
+
 static int font_open(Font *f, const uint8_t *d, size_t n) {
     memset(f, 0, sizeof *f);
     memset(f->cmap, 0xFF, sizeof f->cmap);
@@ -34,38 +41,43 @@ static int font_open(Font *f, const uint8_t *d, size_t n) {
     if (t < 8 || t > n - 0x18 || (t & 3) || memcmp(d + t - 8, "TGLP", 4)) return -1;
     const uint8_t *g = d + t;
     f->cw = g[0], f->ch = g[1], f->base = g[2];
-    f->ssize = r32(g + 4), f->nsheets = r16(g + 8), f->ncol = r16(g + 12), f->nrow = r16(g + 14);
+    f->ssize = r32(g + 4), f->nsheets = r16(g + 8), f->fmt = r16(g + 10), f->ncol = r16(g + 12), f->nrow = r16(g + 14);
     f->sw = r16(g + 16), f->sh = r16(g + 18), f->sheets = r32(g + 20);
     f->per = f->ncol * f->nrow;
-    if (r16(g + 10) != 11 || !f->cw || !f->ch || !f->per || f->sw > 1024 || f->sh > 1024 || (f->sw & 7) || (f->sh & 7)) return -1;
+    if (f->fmt > 11 || !f->cw || !f->ch || !f->per || f->sw > 1024 || f->sh > 1024 || (f->sw & 7) || (f->sh & 7)) return -1;
     if (f->ncol * (f->cw + 1) + 1 > f->sw + 1 || f->nrow * (f->ch + 1) + 1 > f->sh + 1) return -1;
-    if (f->ssize != f->sw * f->sh / 2 || f->sheets > n || (uint64_t)f->ssize * f->nsheets > n - f->sheets) return -1;
+    if (f->ssize != f->sw * f->sh * BPP[f->fmt] / 8 || f->sheets > n || (uint64_t)f->ssize * f->nsheets > n - f->sheets) return -1;
     if (f->nsheets * f->per >= NONE) return -1;
-    int guard = 0;
+    int guard = 0, letters = 0;
     for (uint32_t o = r32(d + 0x28); o; o = r32(d + o + 4)) {          /* widths */
-        if (o > n - 8 || ++guard > 4096) return -1;
+        if (o > n - 8 || ++guard > 4096) { f->damaged = 1; break; }
         unsigned s = r16(d + o), e = r16(d + o + 2);
-        if (e < s || 3u * (e - s + 1) > n - o - 8) return -1;
+        if (e < s || 3u * (e - s + 1) > n - o - 8) { f->damaged = 1; break; }
         for (unsigned i = s; i <= e; i++) memcpy(f->w[i], d + o + 8 + 3 * (i - s), 3), f->hasw[i] = 1;
     }
+    guard = 0;
     for (uint32_t o = r32(d + 0x2C); o; o = r32(d + o + 8)) {          /* letters */
-        if (o > n - 16 || ++guard > 8192) return -1;
-        unsigned s = r16(d + o), e = r16(d + o + 2), k = r16(d + o + 4);
+        if (o > n - 16 || ++guard > 8192) { f->damaged = 1; break; }
+        unsigned s = r16(d + o), e = r16(d + o + 2), k = r16(d + o + 4), m = k == 2 ? r16(d + o + 12) : 0;
         size_t left = n - o - 12;
-        if (k == 0) {
-            if (e < s) return -1;
-            for (unsigned c = s; c <= e; c++) f->cmap[c] = (uint16_t)(r16(d + o + 12) + c - s);
-        } else if (k == 1) {
-            if (e < s || 2u * (e - s + 1) > left) return -1;
-            for (unsigned c = s; c <= e; c++) { unsigned v = r16(d + o + 12 + 2 * (c - s)); if (v != NONE) f->cmap[c] = (uint16_t)v; }
-        } else if (k == 2) {
-            unsigned m = r16(d + o + 12);
-            if (4u * m + 2 > left) return -1;
-            for (unsigned i = 0; i < m; i++) { const uint8_t *p = d + o + 14 + 4 * i; if (r16(p + 2) != NONE) f->cmap[r16(p)] = (uint16_t)r16(p + 2); }
-        } else return -1;
+        if (k > 2 || (k < 2 && e < s) || (k == 1 && 2u * (e - s + 1) > left) || (k == 2 && 4u * m + 2 > left)) { f->damaged = 1; break; }
+        if (k == 0) for (unsigned c = s; c <= e; c++) f->cmap[c] = (uint16_t)(r16(d + o + 12) + c - s);
+        if (k == 1) for (unsigned c = s; c <= e; c++) { unsigned v = r16(d + o + 12 + 2 * (c - s)); if (v != NONE) f->cmap[c] = (uint16_t)v; }
+        for (unsigned i = 0; i < m; i++) { const uint8_t *p = d + o + 14 + 4 * i; if (r16(p + 2) != NONE) f->cmap[r16(p)] = (uint16_t)r16(p + 2); }
     }
-    for (unsigned c = 0; c < 0x10000; c++) if (f->cmap[c] != NONE && f->cmap[c] >= f->nsheets * f->per) return -1;
-    return 0;
+    for (unsigned c = 0; c < 0x10000; c++) {
+        if (f->cmap[c] != NONE && f->cmap[c] >= f->nsheets * f->per) f->cmap[c] = NONE; /* a cell that is not there */
+        letters += f->cmap[c] != NONE;
+    }
+    return letters ? 0 : -1;
+}
+
+int fontmake_check(const uint8_t *d, size_t n) {
+    Font *f = malloc(sizeof *f);
+    if (!f) return -2;
+    int rc = font_open(f, d, n) || f->damaged ? -1 : 0;
+    free(f);
+    return rc;
 }
 
 /* pixel of a cell inside a sheet: 8x8 tiles, Morton order */
@@ -74,21 +86,55 @@ static uint32_t texel(const Font *f, unsigned slot, unsigned x, unsigned y) {
     y += slot / f->ncol * (f->ch + 1) + 1;
     return ((y >> 3) * (f->sw >> 3) + (x >> 3)) * 64 + ((x & 1) | (x >> 1 & 1) << 2 | (x >> 2 & 1) << 4 | (y & 1) << 1 | (y >> 1 & 1) << 3 | (y >> 2 & 1) << 5);
 }
+/* 0..15 */
 static unsigned pixel(const Font *f, unsigned cell, unsigned x, unsigned y) {
     uint32_t t = texel(f, cell % f->per, x, y);
-    unsigned b = f->d[f->sheets + cell / f->per * f->ssize + (t >> 1)];
-    return t & 1 ? b >> 4 : b & 15;
+    const uint8_t *p = f->d + f->sheets + cell / f->per * f->ssize;
+    if (f->fmt >= 10) return t & 1 ? p[t >> 1] >> 4 : p[t >> 1] & 15; /* L4 A4 */
+    p += t * (BPP[f->fmt] / 8);
+    switch (f->fmt) {
+        case 7: case 8: return p[0] >> 4;                       /* L8 A8 */
+        case 9: case 4: return p[0] & 15;                       /* LA4 RGBA4: alpha is below */
+        case 2: return p[0] & 1 ? 15 : 0;                       /* RGBA5551 */
+        case 3: return p[1] >> 4;                               /* RGB565: red */
+        default: return p[0] >> 4;                              /* LA8 RGBA8: alpha is first; RGB8, HILO8 */
+    }
 }
 static const uint8_t *width(const Font *f, unsigned cell) { return f->hasw[cell] ? f->w[cell] : f->defw; }
 
+/* letters made for clearly larger cells are made smaller, widths too, instead of losing their edges */
+static int floordiv(int a, int b) { return a >= 0 ? a / b : -((-a + b - 1) / b); }
+static void fit(Font *k, const Font *f) {
+    if (k->cw <= f->cw + 2 && k->ch <= f->ch + 2) return;
+    int wide = k->cw * f->ch > k->ch * f->cw;
+    k->num = wide ? k->cw : k->ch, k->den = wide ? f->cw : f->ch;
+    for (unsigned i = 0; i <= 0x10000; i++) {
+        uint8_t *w = i < 0x10000 ? k->w[i] : k->defw;
+        w[0] = (uint8_t)floordiv((int8_t)w[0] * (int)k->den * 2 + (int)k->num, (int)k->num * 2);
+        for (int j = 1; j < 3; j++) w[j] = (uint8_t)((w[j] * k->den * 2 + k->num) / (k->num * 2));
+    }
+}
+
 /* the Korean letter c at the place (x, y) of a std cell: the baselines are brought together */
 static unsigned placed(const Font *f, const Font *k, unsigned cell, unsigned x, unsigned y) {
-    int sy = (int)y + (int)k->base - (int)f->base;
-    return sy >= 0 && sy < (int)k->ch && x < k->cw ? pixel(k, cell, x, (unsigned)sy) : 0;
+    int up = (int)y - (int)f->base;
+    if (!k->num) {
+        int sy = up + (int)k->base;
+        return sy >= 0 && sy < (int)k->ch && x < k->cw ? pixel(k, cell, x, (unsigned)sy) : 0;
+    }
+    unsigned sum = 0;                                           /* 4 x 4 samples */
+    for (int j = 0; j < 4; j++)
+        for (int i = 0; i < 4; i++) {
+            int sx = ((int)x * 8 + 2 * i + 1) * (int)k->num / ((int)k->den * 8);
+            int sy = floordiv((up * 8 + 2 * j + 1) * (int)k->num, (int)k->den * 8) + (int)k->base;
+            if (sy >= 0 && sy < (int)k->ch && sx < (int)k->cw) sum += pixel(k, cell, (unsigned)sx, (unsigned)sy);
+        }
+    return (sum + 8) / 16;
 }
 
 static int is_han(unsigned c) { return (c >= 0x3400 && c <= 0x4DBF) || (c >= 0x4E00 && c <= 0x9FFF) || (c >= 0xF900 && c <= 0xFAFF); }
 static int is_jis1(unsigned c) { return c >= 0x4E00 && c <= 0x9FFF && (JIS1[(c - 0x4E00) >> 3] >> ((c - 0x4E00) & 7) & 1); }
+static int is_rare_hangul(unsigned c) { return c >= 0xAC00 && c <= 0xD7A3 && !(KS1001[(c - 0xAC00) >> 3] >> ((c - 0xAC00) & 7) & 1); }
 /* kana, Greek, Cyrillic: Korean games hardly use them, they share the std cell */
 static int is_shared(unsigned c) { return (c >= 0x3040 && c <= 0x30FF) || (c >= 0x31F0 && c <= 0x31FF) || (c >= 0xFF66 && c <= 0xFF9F) || (c >= 0x370 && c <= 0x4FF); }
 
@@ -168,6 +214,68 @@ end:
     return rc;
 }
 
+/* The header and the pictures at the places the plugin wants (and stock fonts have): TGLP at 0x34, pictures at 0x80. Tables are not
+ * copied. out may be the font itself. Returns the size so far, 0 = no room. */
+static int usual_place(const Font *f) {
+    if (r32(f->d + 0x24) != 0x3C || f->sheets != 0x80) return 0;
+    for (unsigned i = EXT; i < 0x80; i++) if (f->d[i]) return 0;
+    return 1;
+}
+static size_t put_usual(Font *f, uint8_t *out, size_t cap) {
+    size_t n = (size_t)f->ssize * f->nsheets;
+    uint8_t h[0x80] = {0};
+    if (n + 0x80 > cap) return 0;
+    memcpy(h, f->d, 0x34);
+    memcpy(h + 0x34, f->d + r32(f->d + 0x24) - 8, 0x20);
+    w32(h + 0x18, 0x20), w32(h + 0x24, 0x3C), w32(h + 0x38, (uint32_t)n + 0x4C), w32(h + 0x50, 0x80);
+    memmove(out + 0x80, f->d + f->sheets, n);
+    memcpy(out, h, 0x80);
+    f->d = out, f->n = n + 0x80, f->sheets = 0x80;
+    return n + 0x80;
+}
+/* widths of all cells behind the pictures */
+static int put_widths(Buf *b, const Font *f) {
+    unsigned cells = f->nsheets * f->per;
+    size_t len = 8 + 8 + ((size_t)cells * 3 + 3) / 4 * 4;
+    uint8_t *p = room(b, len);
+    if (!p) return -4;
+    memcpy(p, "CWDH", 4);
+    w32(p + 4, (uint32_t)len);
+    w16(p + 10, cells - 1);
+    for (unsigned i = 0; i < cells; i++) memcpy(p + 16 + 3 * i, width(f, i), 3);
+    return 0;
+}
+
+int fontmake_usual(const uint8_t *d, size_t n) {
+    Font *f = malloc(sizeof *f);
+    int rc = !f || font_open(f, d, n) || f->damaged || (usual_place(f) && !(n & 3)); /* nothing to do, or nothing that can be done */
+    free(f);
+    return rc;
+}
+
+int fontmake_plain(uint8_t *buf, size_t n, size_t cap, size_t *outlen) {
+    Font *f = malloc(sizeof *f);
+    if (!f) return -2;
+    int rc = font_open(f, buf, n) ? -1 : 0;
+    size_t at = rc ? 0 : put_usual(f, buf, cap);
+    if (!rc && !at) rc = -4;
+    if (!rc) {
+        Buf b = {buf, cap, (at + 3) & ~(size_t)3, 0};
+        if (b.n > cap) rc = -4;
+        uint32_t w = (uint32_t)b.n + 8, m = 0;
+        if (!rc) memset(buf + at, 0, b.n - at), rc = put_widths(&b, f), m = (uint32_t)b.n + 8;
+        if (!rc && cmap_write(&b, f->cmap)) rc = b.bad ? -4 : -2;
+        if (!rc) {
+            uint32_t parts = 3;
+            for (uint32_t o = m; o; o = r32(buf + o + 8)) parts++;
+            w32(buf + 0x28, w), w32(buf + 0x2C, m), w32(buf + 0x0C, (uint32_t)b.n), w32(buf + 0x10, parts);
+            *outlen = b.n;
+        }
+    }
+    free(f);
+    return rc;
+}
+
 typedef struct { uint16_t home[0x10000], game[0x10000], cell_of[0x10000], users[0x10000]; uint8_t gone[0x10000], isfree[0x10000]; Font f, k; } Work;
 
 int fontmake(const uint8_t *std, size_t stdlen, const uint8_t *kr, size_t krlen, int dual, uint8_t *out, size_t cap, size_t *outlen) {
@@ -176,10 +284,12 @@ int fontmake(const uint8_t *std, size_t stdlen, const uint8_t *kr, size_t krlen,
     if (!w) return -2;
     Font *f = &w->f, *k = &w->k;
     int rc = -1;
-    if (font_open(f, std, stdlen) || font_open(k, kr, krlen)) goto end;
-    if (r32(std + 0x24) != 0x3C || f->sheets != 0x80) goto end;
-    for (unsigned i = EXT; i < 0x80; i++) if (std[i]) goto end;
-    if (std[0x1D] != kr[0x1D] || memcmp(std + 0x30, kr + 0x30, 3)) goto end; /* line feed, height, width, ascent: one header for both */
+    if (font_open(f, std, stdlen) || f->fmt != 11) goto end;    /* its pictures are written to */
+    rc = -5;
+    if (font_open(k, kr, krlen)) goto end;
+    if (!usual_place(f) && !(stdlen = put_usual(f, out, cap))) { rc = -4; goto end; }
+    fit(k, f);
+    /* the header (line feed, height) stays the one of std: a replaced Korean font may have other numbers there */
     unsigned cells = f->nsheets * f->per;
     memset(w->users, 0, sizeof w->users);
     memset(w->gone, 0, sizeof w->gone);
@@ -203,6 +313,14 @@ int fontmake(const uint8_t *std, size_t stdlen, const uint8_t *kr, size_t krlen,
     }
     for (unsigned i = 0; i < cells; i++) if (!w->users[i]) w->isfree[i] = 1, spare++;
 
+    /* a Korean font with more letters than there are cells to spare (all 11172 syllables, hanja): the common kanji of the
+     * Japanese games are worth more than its rare letters */
+    unsigned rare = 0;
+    for (unsigned c = 0; c < 0x10000; c++) rare += f->cmap[c] != NONE && is_han(c) && !is_jis1(c) && w->users[f->cmap[c]] == 1;
+    for (int hangul = 0; hangul < 2; hangul++)
+        for (unsigned c = 0x10000; c-- && need > spare + rare;)
+            if (w->cell_of[c] != NONE && (hangul ? is_rare_hangul(c) : is_han(c))) w->cell_of[c] = k->cmap[c] = NONE, need--;
+
     /* not enough unused cells: kanji go, rare ones (outside JIS level 1) first, in the order of their cells */
     for (int common = 0; common < 2 && spare < need; common++) {
         uint16_t *owner = w->home; /* not used yet */
@@ -215,7 +333,7 @@ int fontmake(const uint8_t *std, size_t stdlen, const uint8_t *kr, size_t krlen,
 
     size_t at = (stdlen + 3) & ~(size_t)3;
     if (at + 16 + 3 * (size_t)cells + 3 > cap) { rc = -4; goto end; }
-    if (out != std) memcpy(out, std, stdlen); /* in place: nothing below reads std's pixels any more */
+    if (out != f->d) memcpy(out, f->d, stdlen); /* in place: nothing below reads std's pixels any more */
     memset(out + stdlen, 0, at - stdlen);
     for (unsigned c = 0, i = 0; c < 0x10000; c++) {
         if (w->cell_of[c] == NONE) continue;
@@ -239,13 +357,7 @@ int fontmake(const uint8_t *std, size_t stdlen, const uint8_t *kr, size_t krlen,
     }
 
     Buf b = {out, cap, at, 0};
-    size_t len = 8 + 8 + ((size_t)cells * 3 + 3) / 4 * 4;
-    uint8_t *p = room(&b, len);
-    if (!p) { rc = -4; goto end; }
-    memcpy(p, "CWDH", 4);
-    w32(p + 4, (uint32_t)len);
-    w16(p + 10, cells - 1);
-    for (unsigned i = 0; i < cells; i++) memcpy(p + 16 + 3 * i, width(f, i), 3);
+    if (put_widths(&b, f)) { rc = -4; goto end; }
     uint32_t hm = (uint32_t)b.n + 8, gm = hm;
     rc = cmap_write(&b, w->home);
     if (!rc && dual) gm = (uint32_t)b.n + 8, rc = cmap_write(&b, w->game);

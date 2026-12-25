@@ -16,7 +16,7 @@ Une 3DS n'affiche correctement que les caractères de sa propre région. Par exe
 
 ## 2. Copier les fichiers
 
-1. Téléchargez `fontswap-3ds-v1.2.zip` depuis la page Releases et décompressez-le.
+1. Téléchargez `fontswap-3ds-v1.3.zip` depuis la page Releases et décompressez-le.
 2. Éteignez la console et insérez la carte SD dans votre PC.
 3. Si `luma/plugins/default.3gx` existe déjà sur la carte SD, renommez-le d'abord. Un seul plugin de ce type peut être utilisé à la fois.
 4. Copiez les dossiers `luma` et `3ds` du zip à la racine de la carte SD. Si on vous le demande, fusionnez les dossiers.
@@ -64,7 +64,7 @@ Ouvrez FontSwap et touchez Créer les fichiers de région. Si le jeu se bloque e
 Mettez Luma3DS à jour vers la dernière version.
 
 **La création des fichiers de police échoue**  
-Vérifiez que la carte SD dispose d'assez d'espace libre et n'est pas protégée en écriture, puis réessayez. Si une police nécessaire manque sur la console, l'application demande d'abord votre accord, puis installe celle d'origine depuis le serveur de mise à jour de Nintendo (Wi-Fi requis). C'est le seul cas où elle écrit dans la mémoire de la console, et une police déjà présente n'est jamais remplacée.
+Vérifiez que la carte SD dispose d'assez d'espace libre et n'est pas protégée en écriture, puis réessayez. Si une police nécessaire manque sur la console, l'application demande d'abord votre accord, puis installe celle d'origine depuis le serveur de mise à jour de Nintendo (Wi-Fi requis). C'est le seul cas où elle écrit dans la mémoire de la console. Une police déjà présente n'est remplacée que si vous le choisissez : quand la police coréenne de la console n'est pas celle d'origine (par exemple une police coréenne et japonaise combinée), l'application propose de **restaurer la police d'origine** ou de **garder la police actuelle** pour créer les fichiers. Après la restauration, redémarrez la console.
 
 **Certains menus affichent de mauvais caractères**  
 Redémarrez la console. La police d'origine est alors rechargée.

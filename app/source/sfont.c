@@ -136,6 +136,12 @@ int sfont_stock(font_family fam, u32 cap, u8 **out, u32 *size, u32 *code) {
     int err = errno;
     if (fp) fclose(fp);
     romfsUnmount("nfont");
+    if (lz && lzsize > 0x80 && !memcmp(lz, "CFNT", 4)) { /* a replaced font may be stored unpacked */
+        u8 *b = lzsize < cap ? realloc(lz, cap) : lz;
+        if (!b) { free(lz); return FE_MEM; }
+        *out = b, *size = lzsize;
+        return FE_OK;
+    }
     if (!lz || lzsize < 8 || lz[0] != 0x11) {
         free(lz);
         *code = (u32)err;

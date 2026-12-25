@@ -32,6 +32,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_FFAIL] = "글꼴 파일을 만들지 못했습니다", "본체에 이 글꼴이 없습니다", "본체에서 읽지 못했습니다", "SD에 쓰지 못했습니다", "SD 여유 공간이 모자랍니다", "글꼴을 합치지 못했습니다", "필요: %lu MB, 남음: %lu MB",
     [S_ASK1] = "이 본체에 없는 글꼴이 있습니다", "닌텐도 서버에서 순정 글꼴을 받아", "본체에 설치할까요? (Wi-Fi 필요)", "받아서 설치", "취소", "글꼴을 받아 설치하는 중입니다",
     [S_ENET] = "글꼴을 받지 못했습니다. Wi-Fi를 확인해 주십시오 (%08lX)", "글꼴을 설치하지 못했습니다 (%08lX)", "본체 저장 공간이 부족합니다", "Luma3DS 설정이 꺼져 있습니다.", "자동으로 고치기", "고쳤습니다. 본체를 다시 시작해 주십시오.",
+    [S_RQ1] = "본체의 한글 글꼴이 순정이 아닙니다", "복구: 닌텐도 서버에서 순정 글꼴을 받아 바꿉니다 (Wi-Fi 필요)", "그대로: 지금 있는 글꼴로 필요한 파일을 만듭니다", "순정 글꼴로 복구", "지금 글꼴 그대로 쓰기", "순정 글꼴로 복구하지 못했습니다", "순정 글꼴로 복구했습니다", "복구하기 전에 NAND를 백업하고 충전해 주십시오", "배터리가 부족합니다. 충전기를 연결해 주십시오", "전원을 끄지 마십시오!", "본체에 지금 한글 글꼴이 없습니다. 다시 설치해 주십시오",
 },
 [UL_EN] = {
     [S_TBASIC] = "Basic", "Games", "Presets", "Manual",
@@ -58,6 +59,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_FFAIL] = "Could not make the font files", "not on this console", "could not be read from the console", "could not write to the SD Card", "Not enough free space on the SD Card", "could not combine the fonts", "Needed: %lu MB, free: %lu MB",
     [S_ASK1] = "This system lacks a font", "Download the original font from Nintendo's server", "and install it on the system? (Wi-Fi needed)", "Install", "Cancel", "Downloading and installing the font",
     [S_ENET] = "The download failed. Please check Wi-Fi (%08lX)", "The font could not be installed (%08lX)", "Not enough free space in the system memory", "Luma3DS settings are off.", "Fix automatically", "Fixed. Please restart the system.",
+    [S_RQ1] = "The console's Korean font is not the original", "Restore: replaces it with Nintendo's own from the server (Wi-Fi needed)", "Keep: makes the files from the font that is there now", "Restore the original font", "Keep the current font", "The original font could not be restored", "The original font is restored", "Before you restore: back up the NAND and charge the console", "The battery is low. Please connect the charger", "Do NOT turn the power off!", "The console has no Korean font now. Please install it again",
 },
 [UL_JA] = {
     [S_TBASIC] = "基本", "ゲーム別", "プリセット", "手動",
@@ -84,6 +86,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_FFAIL] = "フォントファイルを作れませんでした", "本体にこのフォントがありません", "本体から読みこめません", "SDに書きこめません", "SDカードの空き容量が足りません", "フォントを合成できません", "必要: %lu MB、空き: %lu MB",
     [S_ASK1] = "本体にないフォントがあります", "任天堂のサーバーから純正フォントをダウンロードして", "本体にインストールしますか？ (Wi-Fiが必要)", "インストール", "キャンセル", "フォントをインストールしています",
     [S_ENET] = "ダウンロードできませんでした。Wi-Fiを確認してください (%08lX)", "フォントをインストールできませんでした (%08lX)", "本体保存メモリの空き容量が足りません", "Luma3DSの設定がオフになっています。", "自動で直す", "直しました。本体を再起動してください。",
+    [S_RQ1] = "本体のハングルフォントが純正ではありません", "復元: 任天堂のサーバーから純正フォントを入れ直します (Wi-Fiが必要)", "そのまま: 今あるフォントで必要なファイルを作ります", "純正フォントに戻す", "今のフォントを使う", "純正フォントに戻せませんでした", "純正フォントに戻しました", "復元の前にNANDをバックアップし、充電してください", "電池残量が足りません。充電器をつないでください", "電源を切らないでください！", "本体に今ハングルフォントがありません。もう一度入れてください",
 },
 [UL_ZH] = {
     [S_TBASIC] = "基本", "各游戏", "预设", "手动",
@@ -110,6 +113,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_FFAIL] = "无法创建字体文件", "本机没有此字体", "无法从本机读取", "无法写入 SD 卡", "SD 卡剩余空间不足", "无法合并字体", "需要：%lu MB，剩余：%lu MB",
     [S_ASK1] = "本机缺少一个字体", "要从任天堂服务器下载原装字体", "并安装到主机吗？(需要 Wi-Fi)", "下载并安装", "取消", "正在下载并安装字体",
     [S_ENET] = "下载失败。请检查 Wi-Fi (%08lX)", "无法安装字体 (%08lX)", "主机内存可用空间不足", "Luma3DS 的设置已关闭。", "自动修复", "已修复。请重新启动主机。",
+    [S_RQ1] = "主机的韩文字体不是原装字体", "恢复：从任天堂服务器下载原装字体并替换（需要 Wi-Fi）", "保留：用现在的字体创建所需文件", "恢复原装字体", "保留现在的字体", "无法恢复原装字体", "已恢复原装字体", "恢复前请备份 NAND 并充电", "电量不足。请连接充电器", "请勿关闭电源！", "主机现在没有韩文字体。请重新安装",
 },
 [UL_TW] = {
     [S_TBASIC] = "基本", "各遊戲", "預設組", "手動",
@@ -136,6 +140,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_FFAIL] = "無法建立字型檔案", "本機沒有此字型", "無法從本機讀取", "無法寫入 SD 卡", "SD 卡剩餘空間不足", "無法合併字型", "需要：%lu MB，剩餘：%lu MB",
     [S_ASK1] = "本機缺少一個字型", "要從任天堂伺服器下載原廠字型", "並安裝到主機嗎？(需要 Wi-Fi)", "下載並安裝", "取消", "正在下載並安裝字型",
     [S_ENET] = "下載失敗。請檢查 Wi-Fi (%08lX)", "無法安裝字型 (%08lX)", "主機記憶體可用空間不足", "Luma3DS 的設定已關閉。", "自動修復", "已修復。請重新啟動主機。",
+    [S_RQ1] = "主機的韓文字型不是原廠字型", "復原：從任天堂伺服器下載原廠字型並替換（需要 Wi-Fi）", "保留：用現在的字型建立所需檔案", "復原原廠字型", "保留現在的字型", "無法復原原廠字型", "已復原原廠字型", "復原前請備份 NAND 並充電", "電量不足。請連接充電器", "請勿關閉電源！", "主機現在沒有韓文字型。請重新安裝",
 },
 [UL_FR] = {
     [S_TBASIC] = "Général", "Jeux", "Profils", "Manuel",
@@ -162,6 +167,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_FFAIL] = "Impossible de créer les polices", "absente de cette console", "lecture impossible sur la console", "écriture impossible sur la carte SD", "Espace insuffisant sur la carte SD", "fusion des polices impossible", "Requis : %lu Mo, libre : %lu Mo",
     [S_ASK1] = "Il manque une police sur cette console", "Télécharger la police d'origine depuis le serveur de Nintendo", "et l'installer sur la console ? (Wi-Fi requis)", "Installer", "Annuler", "Téléchargement et installation de la police",
     [S_ENET] = "Échec du téléchargement. Vérifiez le Wi-Fi (%08lX)", "Impossible d'installer la police (%08lX)", "Espace insuffisant dans la mémoire de la console", "Des réglages de Luma3DS sont désactivés.", "Réparer automatiquement", "Réparé. Veuillez redémarrer la console.",
+    [S_RQ1] = "La police coréenne de la console n'est pas celle d'origine", "Restaurer : la remplace par celle de Nintendo, depuis le serveur (Wi-Fi requis)", "Garder : crée les fichiers avec la police actuelle", "Restaurer la police d'origine", "Garder la police actuelle", "Impossible de restaurer la police d'origine", "La police d'origine est restaurée", "Avant de restaurer : sauvegardez la NAND et chargez la console", "Batterie faible. Branchez le chargeur", "N'éteignez PAS la console !", "La console n'a plus de police coréenne. Réinstallez-la",
 },
 [UL_DE] = {
     [S_TBASIC] = "Allgemein", "Spiele", "Profile", "Manuell",
@@ -188,6 +194,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_FFAIL] = "Schriftdateien nicht erstellt", "auf diesem System nicht vorhanden", "nicht vom System lesbar", "Schreiben auf die SD Card fehlgeschlagen", "Zu wenig Platz auf der SD Card", "Schriften nicht kombinierbar", "Nötig: %lu MB, frei: %lu MB",
     [S_ASK1] = "Auf diesem System fehlt eine Schrift", "Originalschrift vom Nintendo-Server herunterladen", "und auf dem System installieren? (WLAN nötig)", "Installieren", "Abbrechen", "Schrift wird geladen und installiert",
     [S_ENET] = "Download fehlgeschlagen. Bitte WLAN prüfen (%08lX)", "Die Schrift konnte nicht installiert werden (%08lX)", "Zu wenig freier Systemspeicher", "Einstellungen von Luma3DS sind ausgeschaltet.", "Automatisch beheben", "Behoben. Bitte starte das System neu.",
+    [S_RQ1] = "Die koreanische Schrift des Systems ist nicht das Original", "Wiederherstellen: ersetzt sie durch Nintendos Original vom Server (WLAN nötig)", "Behalten: erstellt die Dateien aus der jetzigen Schrift", "Originalschrift wiederherstellen", "Jetzige Schrift behalten", "Die Originalschrift konnte nicht wiederhergestellt werden", "Die Originalschrift ist wiederhergestellt", "Vor dem Wiederherstellen: NAND sichern und System aufladen", "Akku schwach. Bitte das Netzteil anschließen", "System NICHT ausschalten!", "Dem System fehlt jetzt die koreanische Schrift. Bitte erneut installieren",
 },
 [UL_IT] = {
     [S_TBASIC] = "Generale", "Giochi", "Profili", "Manuale",
@@ -214,6 +221,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_FFAIL] = "Impossibile creare i file dei caratteri", "assente in questa console", "impossibile leggere dalla console", "impossibile scrivere sulla scheda SD", "Spazio insufficiente sulla scheda SD", "impossibile unire i caratteri", "Necessari: %lu MB, liberi: %lu MB",
     [S_ASK1] = "In questa console manca un carattere", "Scaricare il carattere originale dal server Nintendo", "e installarlo nella console? (serve il Wi-Fi)", "Installa", "Annulla", "Download e installazione del carattere",
     [S_ENET] = "Download non riuscito. Controlla il Wi-Fi (%08lX)", "Impossibile installare il carattere (%08lX)", "Spazio insufficiente nella memoria della console", "Alcune impostazioni di Luma3DS sono disattivate.", "Correggi automaticamente", "Corretto. Riavvia la console.",
+    [S_RQ1] = "Il carattere coreano della console non è quello originale", "Ripristina: lo sostituisce con quello di Nintendo, dal server (serve il Wi-Fi)", "Mantieni: crea i file con il carattere attuale", "Ripristina il carattere originale", "Mantieni il carattere attuale", "Impossibile ripristinare il carattere originale", "Il carattere originale è stato ripristinato", "Prima di ripristinare: salva la NAND e carica la console", "Batteria scarica. Collega il caricabatterie", "NON spegnere la console!", "La console ora non ha il carattere coreano. Installalo di nuovo",
 },
 [UL_ES] = {
     [S_TBASIC] = "Básico", "Juegos", "Perfiles", "Manual",
@@ -240,6 +248,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_FFAIL] = "No se pudieron crear las fuentes", "no está en esta consola", "no se pudo leer de la consola", "no se pudo escribir en la tarjeta SD", "No hay espacio suficiente en la tarjeta SD", "no se pudieron combinar las fuentes", "Necesarios: %lu MB, libres: %lu MB",
     [S_ASK1] = "A esta consola le falta una fuente", "¿Descargar la fuente original del servidor de Nintendo", "e instalarla en la consola? (requiere Wi-Fi)", "Instalar", "Cancelar", "Descargando e instalando la fuente",
     [S_ENET] = "Error de descarga. Comprueba la conexión Wi-Fi (%08lX)", "No se pudo instalar la fuente (%08lX)", "No hay espacio suficiente en la memoria de la consola", "Hay ajustes de Luma3DS desactivados.", "Reparar automáticamente", "Reparado. Reinicia la consola.",
+    [S_RQ1] = "La fuente coreana de la consola no es la original", "Restaurar: la cambia por la de Nintendo, desde el servidor (requiere Wi-Fi)", "Mantener: crea los archivos con la fuente actual", "Restaurar la fuente original", "Mantener la fuente actual", "No se pudo restaurar la fuente original", "Se ha restaurado la fuente original", "Antes de restaurar: haz una copia de la NAND y carga la consola", "Batería baja. Conecta el cargador", "¡NO apagues la consola!", "La consola no tiene ahora la fuente coreana. Instálala de nuevo",
 },
 [UL_PT] = {
     [S_TBASIC] = "Básico", "Jogos", "Perfis", "Manual",
@@ -266,6 +275,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_FFAIL] = "Não foi possível criar os ficheiros", "não existe nesta consola", "não foi possível ler da consola", "não foi possível escrever no cartão SD", "Não há espaço suficiente no cartão SD", "não foi possível juntar os tipos de letra", "Necessário: %lu MB, livre: %lu MB",
     [S_ASK1] = "Falta um tipo de letra nesta consola", "Transferir o tipo de letra original do servidor da Nintendo", "e instalá-lo na consola? (requer Wi-Fi)", "Instalar", "Cancelar", "A transferir e instalar o tipo de letra",
     [S_ENET] = "A transferência falhou. Verifica o Wi-Fi (%08lX)", "Não foi possível instalar o tipo de letra (%08lX)", "Espaço insuficiente na memória da consola", "Há definições do Luma3DS desativadas.", "Corrigir automaticamente", "Corrigido. Reinicia a consola.",
+    [S_RQ1] = "O tipo de letra coreano da consola não é o original", "Restaurar: troca-o pelo da Nintendo, a partir do servidor (requer Wi-Fi)", "Manter: cria os ficheiros com o tipo de letra atual", "Restaurar o tipo de letra original", "Manter o tipo de letra atual", "Não foi possível restaurar o tipo de letra original", "O tipo de letra original foi restaurado", "Antes de restaurar: faça uma cópia da NAND e carregue a consola", "Bateria fraca. Ligue o carregador", "NÃO desligue a consola!", "A consola não tem agora o tipo de letra coreano. Instale-o de novo",
 },
 [UL_NL] = {
     [S_TBASIC] = "Algemeen", "Spellen", "Profielen", "Handmatig",
@@ -292,6 +302,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_FFAIL] = "Lettertypebestanden niet gemaakt", "niet aanwezig op dit systeem", "kan niet van het systeem worden gelezen", "schrijven naar de SD-kaart is mislukt", "Niet genoeg ruimte op de SD-kaart", "lettertypen samenvoegen mislukt", "Nodig: %lu MB, vrij: %lu MB",
     [S_ASK1] = "Op dit systeem ontbreekt een lettertype", "Het originele lettertype van Nintendo's server downloaden", "en op het systeem installeren? (wifi nodig)", "Installeren", "Annuleren", "Lettertype wordt gedownload en geïnstalleerd",
     [S_ENET] = "Downloaden is mislukt. Controleer de wifi (%08lX)", "Het lettertype kan niet worden geïnstalleerd (%08lX)", "Te weinig vrije ruimte in het systeemgeheugen", "Instellingen van Luma3DS staan uit.", "Automatisch herstellen", "Hersteld. Start het systeem opnieuw op.",
+    [S_RQ1] = "Het Koreaanse lettertype van het systeem is niet het origineel", "Herstellen: vervangt het door dat van Nintendo, van de server (wifi nodig)", "Behouden: maakt de bestanden met het huidige lettertype", "Origineel lettertype herstellen", "Huidig lettertype behouden", "Het originele lettertype kon niet worden hersteld", "Het originele lettertype is hersteld", "Vóór het herstellen: maak een NAND-back-up en laad het systeem op", "De batterij is bijna leeg. Sluit de oplader aan", "Zet het systeem NIET uit!", "Het systeem heeft nu geen Koreaans lettertype. Installeer het opnieuw",
 },
 [UL_RU] = {
     [S_TBASIC] = "Главное", "Игры", "Профили", "Вручную",
@@ -318,6 +329,7 @@ const char *const UI_TEXT[UL_N][S_N] = {
     [S_FFAIL] = "Не удалось создать файлы шрифтов", "нет в этой системе", "не читается из системы", "не удалось записать на карту SD", "Недостаточно места на карте SD", "не удалось объединить шрифты", "Нужно: %lu МБ, свободно: %lu МБ",
     [S_ASK1] = "В этой системе нет нужного шрифта", "Загрузить оригинальный шрифт с сервера Nintendo", "и установить его в систему? (нужен Wi-Fi)", "Установить", "Отмена", "Загрузка и установка шрифта",
     [S_ENET] = "Ошибка загрузки. Проверьте Wi-Fi (%08lX)", "Не удалось установить шрифт (%08lX)", "Недостаточно места в памяти системы", "Настройки Luma3DS выключены.", "Исправить автоматически", "Исправлено. Перезагрузите систему.",
+    [S_RQ1] = "Корейский шрифт консоли не оригинальный", "Восстановить: заменить его шрифтом Nintendo с сервера (нужен Wi-Fi)", "Оставить: создать файлы из нынешнего шрифта", "Восстановить оригинальный шрифт", "Оставить нынешний шрифт", "Не удалось восстановить оригинальный шрифт", "Оригинальный шрифт восстановлен", "Перед восстановлением: сделайте копию NAND и зарядите консоль", "Батарея разряжена. Подключите зарядное устройство", "НЕ выключайте консоль!", "В консоли сейчас нет корейского шрифта. Установите его снова",
 },
 };
 
